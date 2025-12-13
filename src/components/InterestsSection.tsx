@@ -7,7 +7,7 @@ export default function InterestsSection() {
   return (
     <section
       id="interests"
-      className="relative py-20 bg-gradient-to-b from-background via-muted/20 to-background border-t border-border/40"
+      className="relative py-20"
     >
       <div className="max-w-4xl mx-auto px-6">
         {/* Section Title */}

@@ -208,3 +208,5 @@ export function scrollToId(id: string) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
+
+export const projects = [];

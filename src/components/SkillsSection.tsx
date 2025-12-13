@@ -26,7 +26,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-12 bg-gradient-to-b from-background/80 to-muted/30"
+      className="py-12"
     >
       {/* Use the SAME max-w and padding as your other sections (here: max-w-4xl). 
           Change to max-w-4xl if your other sections use that. */}
