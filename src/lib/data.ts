@@ -16,13 +16,6 @@ export const personalInfo = {
 
 export const education = [
   {
-    institution: "Central University of Karnataka",
-    location: "Kalaburgi, India",
-    degree: "M.Sc in Physics",
-    period: "Aug 2024 - Present",
-    achievements: [],
-  },
-  {
     institution: "Savitribai Phule Pune University",
     location: "Pune, India",
     degree: "B.Sc in Physics",
