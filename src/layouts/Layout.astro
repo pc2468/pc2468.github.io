@@ -36,10 +36,8 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
     <main id="main"><slot /></main>
     <footer>
       <div>
+        <a href={`mailto:${person.email}`}>Email me</a>
         <a href={person.github}>GitHub</a>
-        <a href={person.linkedin}>LinkedIn</a>
-        <a href={person.instagram}>Instagram</a>
-        <a href={`mailto:${person.email}`}>Email</a>
       </div>
       <div>
         <button id="web-toggle" hidden>Pause background</button>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>path{stroke:#444}@media (prefers-color-scheme:dark){path{stroke:#ccc}}</style>
   <path d="M16 16C20 10 23 8.500 25 8.500a7.500 7.500 0 0 1 0 15C23 23.500 20 22 16 16S9 8.500 7 8.500a7.500 7.500 0 0 0 0 15C9 23.500 12 22 16 16Z" transform="translate(1.900 0) scale(.88 1)" fill="none" stroke-width="2.200"/>
-  <circle cx="5" cy="22" r="4" fill="#d8a593"/>
-  <circle cx="27" cy="10" r="4" fill="#8d8781"/>
+  <circle cx="5" cy="22" r="4" fill="#f29a7a"/>
+  <circle cx="27" cy="10" r="4" fill="#8fa3c8"/>
 </svg>
