@@ -6,9 +6,9 @@ export const person = {
   role: "MSc student in astrophysics at LMU Munich",
   intro:
     "I'm exploring options in N-body simulations and large-scale structure: how gravity turns a nearly smooth universe into a web of galaxies.",
-  email: "changdeprathamesh@gmail.com",
+  email: "Prathamesh.Changde@campus.lmu.de",
   github: "https://github.com/pc2468",
-  linkedin: "https://www.linkedin.com/in/prathamesh-changde-81bb30217/",
+  linkedin: "https://www.linkedin.com/in/pc2468/",
   instagram: "https://instagram.com/pc_2468",
   cv: "/Pc_Msc_Cv.pdf",
 };
