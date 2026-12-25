@@ -64,12 +64,12 @@ export const projects = [
 export const friend = { name: "Chandra Prakash", href: "https://lunar-photon.github.io/" };
 
 export const figures = [
-  { id: "horizons-conformal-time", title: "Horizons in conformal time" },
-  { id: "slow-roll-inflation", title: "Slow-roll inflation" },
-  { id: "rindler-wedges", title: "Rindler wedges" },
+  { id: "comoving-horizon", title: "Comoving horizon and scales" },
+  { id: "density-field", title: "Density field" },
+  { id: "de-sitter-global-penrose", title: "Global de Sitter and its Penrose diagram" },
+  { id: "de-sitter-flat-slicing", title: "De Sitter space in flat slices" },
   { id: "embedding-null-cone", title: "Null cone in embedding space" },
-  { id: "null-cone-lorentz", title: "Lorentz action on the null cone" },
-  { id: "penrose-in-up-out-down", title: "In, up, out and down modes" },
+  { id: "boundary-correlators", title: "Correlators on the boundary" },
 ];
 
 export const education = [

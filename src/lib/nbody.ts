@@ -53,11 +53,15 @@ export function make(m: number[], x: number[], v: number[], eps: number): System
   return s;
 }
 
-/** Two disks of light stars on a parabolic encounter, after Toomre & Toomre (1972). */
+/** Two disks of light stars around two masses on a bound orbit, using the method of
+ *  Toomre & Toomre (1972). With pericentre q, apocentre Q and a = (q + Q) / 2:
+ *    v^2 = M (2/r - 1/a),   v_t = sqrt(2 M q Q / (q + Q)) / r.
+ *  One orbit takes 2 pi sqrt(a^3 / M), about 19 time units. */
 export function galaxies(stars = 1800, random = Math.random): System {
-  const eps = 0.08, M = 2, q = 0.9, r = 4.2;           // total mass, pericentre, start distance
-  const vt = Math.sqrt(2 * M * q) / r, vr = -Math.sqrt(2 * M / r - vt * vt);
-  const c = Math.cos(2.5), d = Math.sin(2.5);          // orientation of the orbit on the page
+  const eps = 0.08, M = 2, q = 0.9, Q = 4.4, r = 3.4;  // total mass, pericentre, apocentre, start
+  const vt = Math.sqrt(2 * M * q * Q / (q + Q)) / r;
+  const vr = -Math.sqrt(M * (2 / r - 2 / (q + Q)) - vt * vt);
+  const c = Math.cos(-2.33), d = Math.sin(-2.33);      // turns the long axis of the orbit sideways
   const rel = [r * c, r * d], vel = [vr * c - vt * d, vr * d + vt * c];
   const x: number[] = [], v: number[] = [];
   for (const k of [0.5, -0.5]) { x.push(k * rel[0], k * rel[1]); v.push(k * vel[0], k * vel[1]); }

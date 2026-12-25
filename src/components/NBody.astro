@@ -3,7 +3,7 @@
 ---
 <figure>
   <div class="stage">
-    <canvas id="nbody" role="img" aria-label="Animated N-body simulation: two disk galaxies pass each other and pull out tidal tails"></canvas>
+    <canvas id="nbody" role="img" aria-label="Animated N-body simulation: two disk galaxies orbit each other and pull out tidal tails"></canvas>
     <p class="hint"><span id="hint"></span></p>
   </div>
   <div class="controls">
@@ -18,7 +18,7 @@
     </span>
   </div>
   <figcaption>
-    <b>Figure 1.</b> Gravity, running live in your browser. Click or tap in the figure to add more masses (up to five) and see how the bodies interact with them.
+    <b>Figure 1.</b> Gravity, running live in your browser.
     <span id="note"></span> <span class="energy">Energy error so far: <span id="err">0</span>.</span>
   </figcaption>
 </figure>
@@ -32,7 +32,7 @@
   const hint = document.querySelector("#hint")!;
   const pause = document.querySelector<HTMLButtonElement>("#pause")!;
   const starts = {
-    galaxies: { build: () => galaxies(), end: 10, half: 2.4, note: "The stars feel both galaxies but not each other, as in Toomre & Toomre (1972)." },
+    galaxies: { build: () => galaxies(), end: 75, half: 2.4, note: "Two galaxies on a bound orbit, passing each other again and again. The stars feel both galaxies but not each other, as in Toomre & Toomre (1972)." },
     eight: { build: figureEight, end: Infinity, half: 1.05, note: "Three equal masses on the orbit of Chenciner & Montgomery (2000)." },
     collapse: { build: () => collapse(), end: 40, half: 2.4, note: "260 equal masses, almost at rest, all pulling on each other." },
   };
@@ -52,14 +52,16 @@
   function draw() {
     if (!s || !w) return;
     ctx.clearRect(0, 0, w, h);
+    // near the end of a run everything fades, then a new one starts
+    const fade = Math.max(0, Math.min(1, (starts[name].end - t) / 2.5));
     const heavy = s.m.length, n = s.x.length / 2, three = [accent, grey, ink];
     trail.forEach((x, k) => {
-      ctx.globalAlpha = 0.5 * k / trail.length;
+      ctx.globalAlpha = fade * 0.5 * k / trail.length;
       for (let i = 0; i < 3; i++) dot(x[2 * i], x[2 * i + 1], 1.5, three[i]);
     });
-    ctx.globalAlpha = 0.8;
+    ctx.globalAlpha = 0.8 * fade;
     for (let i = heavy; i < n; i++) dot(s.x[2 * i], s.x[2 * i + 1], 1.1, i - heavy < (n - heavy) / 2 ? accent : grey);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = fade;
     for (let i = 0; i < heavy; i++) {
       const own = i < heavy - added;
       dot(s.x[2 * i], s.x[2 * i + 1], !own || name === "eight" ? 6 : name === "galaxies" ? 4 : 1.8, own && name === "eight" ? three[i] : ink);
@@ -70,8 +72,8 @@
     }
   }
   function showHint() {
-    hint.textContent = added === 0 ? "+ Click or tap here to add a mass"
-      : added < MOST ? `+ ${added} of ${MOST} added, add another` : `${MOST} of ${MOST} added, press Restart to clear`;
+    const press = matchMedia("(pointer: coarse)").matches ? "tap" : "click";
+    hint.textContent = added === 0 ? `+ ${press} here to add a mass` : `+ ${added} of ${MOST}`;
   }
   function showError() {
     const e = Math.abs(energy(s) / E0 - 1);
@@ -81,7 +83,7 @@
     sup.textContent = b.replace("-", "−").replace("+", "");
     err.replaceChildren(`${a} × 10`, sup);
   }
-  function fit() { scale = Math.min(h / (2 * starts[name].half), w / (1.8 * starts[name].half)); }
+  function fit() { scale = Math.min(h / (2 * starts[name].half), w / (2.2 * starts[name].half)); }
   function reset() {
     fit();
     s = starts[name].build(); added = 0; t = 0; E0 = energy(s); trail = [];
@@ -141,9 +143,9 @@
     /* soft edges instead of a frame */
     mask: linear-gradient(to right, #0000, #000 8%, #000 92%, #0000), linear-gradient(#0000, #000 10%, #000 90%, #0000); mask-composite: intersect; }
   .stage { position: relative; }
-  .hint { position: absolute; inset: 1rem 0 auto; margin: 0; text-align: center; pointer-events: none; color: var(--accent); font-size: 1.25rem; }
+  .hint { position: absolute; inset: 0 0 auto; margin: 0; text-align: center; pointer-events: none; color: var(--muted); font-size: 1.0625rem; }
   .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 1rem; }
-  .controls span { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .controls span { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
   .energy { white-space: nowrap; }
   figcaption :global(sup) { line-height: 0; font-size: .75em; }
 </style>

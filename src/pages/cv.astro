@@ -20,8 +20,7 @@ const schools = [
 ---
 <Layout title="CV, Prathamesh Changde" description="Curriculum vitae of Prathamesh Changde, MSc Astrophysics student at LMU Munich.">
   <div class="row">
-    <h1>CV</h1>
-    <p><a class="glass" href={person.cv} download="Prathamesh_Changde_CV.pdf">Download as PDF</a></p>
+    <h1>CV <a href={person.cv} download="Prathamesh_Changde_CV.pdf">download PDF</a></h1>
   </div>
 
   <section class="row">
@@ -53,10 +52,6 @@ const schools = [
     <h2>Projects</h2>
     <ul class="list">
       {projects.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
-      <li>
-        <h3>Shadows of Kerr black holes with and without scalar hair</h3>
-        <p>Bachelor's thesis on backward ray-tracing and black hole shadows, based on Cunha et al. (2016), <a href="https://arxiv.org/abs/1605.08293">arXiv:1605.08293</a>.</p>
-      </li>
     </ul>
   </section>
 
@@ -81,3 +76,7 @@ const schools = [
     </ul>
   </section>
 </Layout>
+
+<style>
+  h1 a { font-size: 1.1875rem; margin-left: .6rem; white-space: nowrap; }
+</style>

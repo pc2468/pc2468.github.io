@@ -22,6 +22,16 @@ test("convergence: half the time step gives a quarter of the error", () => {
   assert.ok(ratio > 3.8 && ratio < 4.2, `ratio ${ratio}`);
 });
 
+test("the galaxies stay on the orbit they are given: 0.9 to 4.4 apart", () => {
+  const s = galaxies(1, random); let near = 99, far = 0;
+  for (let i = 0; i < 18750; i++) {        // 75 time units, one full run on the page
+    step(s, 0.004);
+    const d = Math.hypot(s.x[0] - s.x[2], s.x[1] - s.x[3]);
+    near = Math.min(near, d); far = Math.max(far, d);
+  }
+  assert.ok(Math.abs(near / 0.9 - 1) < 0.03 && Math.abs(far / 4.4 - 1) < 0.03, `${near} ${far}`);
+});
+
 test("energy is conserved with the step used on the page", () => {
   for (const [name, s] of [["galaxies", galaxies(5, random)], ["eight", figureEight()], ["collapse", collapse(260, random)]] as const) {
     const E = energy(s); run(s, 20, 5000);

@@ -6,7 +6,7 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const updated = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Berlin" });
 const here = Astro.url.pathname;
-const links = [["/", "Home"], ["/cv/", "CV"], ["/photography/", "Photography"], ["/tikz/", "TikZ"], ["/contact/", "Contact"]];
+const links = [["/", "Home"], ["/#labs", "Labs"], ["/#projects", "Projects"], ["/cv/", "CV"], ["/photography/", "Photography"], ["/tikz/", "TikZ"], ["/contact/", "Contact"]];
 ---
 <!doctype html>
 <html lang="en">

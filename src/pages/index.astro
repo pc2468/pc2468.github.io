@@ -13,7 +13,6 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
     <div>
       <h1>{person.name}</h1>
       <p>I'm doing my master's in astrophysics at LMU Munich. At the moment I'm exploring options in N-body simulations and large-scale structure, and figuring out how to use OpenGadget3 for it.</p>
-      <p class="go"><a class="glass" href="#labs">Labs and projects</a> <a class="glass" href="/cv/">CV</a></p>
     </div>
   </div>
 
@@ -36,7 +35,7 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
     </div>
   </section>
 
-  <section class="row">
+  <section class="row" id="projects">
     <h2><span>3</span>Projects</h2>
     <div>
       <ul class="list">
@@ -74,9 +73,9 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   </figure>
   <figure>
     <div class="tikz">
-      {["rindler-wedges", "null-cone-lorentz", "horizons-conformal-time"].map((id) => <a href="/tikz/"><img class="ink" src={`/figures/${id}.svg`} alt={`TikZ diagram: ${id.replaceAll("-", " ")}`} loading="lazy" /></a>)}
+      {["de-sitter-flat-slicing", "comoving-horizon", "embedding-null-cone"].map((id) => <a href="/tikz/"><img class="ink" src={`/figures/${id}.svg`} alt={`TikZ diagram: ${id.replaceAll("-", " ")}`} loading="lazy" /></a>)}
     </div>
-    <figcaption><b>Figure 3.</b> Rindler wedges, the null cone, and horizons in conformal time. <a href="/tikz/">More TikZ</a>.</figcaption>
+    <figcaption><b>Figure 3.</b> De Sitter space in flat slices, the comoving horizon, and the null cone in embedding space. <a href="/tikz/">More TikZ</a>.</figcaption>
   </figure>
 </Layout>
 
@@ -85,7 +84,6 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   .top img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1.1rem; }
   .top p { font-size: 1.3125rem; }
-  .go { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: .6rem; }
   .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   .tikz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
