@@ -39,7 +39,7 @@ jobs:
         run: npm run build
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3 # Updated from v1
+        uses: actions/upload-pages-artifact@v5 # Updated from v1
         with:
           path: dist
 
