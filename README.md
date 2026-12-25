@@ -12,7 +12,7 @@ Needs Node 24.
 npm ci
 npm run dev      # local preview at http://localhost:4321
 npm run build    # writes dist/
-npm test         # checks the N-body code: known orbits, convergence, energy
+npm test         # checks the physics behind Figure 1 and the background
 ```
 
 Every push to `main` is built and published by [`deploy.yml`](.github/workflows/deploy.yml).
@@ -26,6 +26,7 @@ Every push to `main` is built and published by [`deploy.yml`](.github/workflows/
 | Photos | Run the script in [Photography](https://github.com/pc2468/Photography); it writes `public/photos/` and `src/data/photos.json` |
 | TikZ figures | Build them in [LaTeX/tikz](https://github.com/pc2468/LaTeX/tree/main/tikz), copy the SVG to `public/figures/`, add a line in `site.ts` |
 | N-body figure | Physics in `src/lib/nbody.ts`, drawing in `src/components/NBody.astro` |
+| Background | Physics in `src/lib/zeldovich.ts`, drawing in `src/components/Background.astro` |
 | Colours and type | `src/styles/global.css` |
 
 ## Licence

@@ -9,6 +9,7 @@
   --bg: light-dark(#fff, #161616);
   --text: light-dark(#111, #e8e8e8);
   --muted: light-dark(#5c5c5c, #a6a6a6);
+  --dust: light-dark(#4a5a78, #b9c4da);
   --line: light-dark(#bbb, #4a4a4a);
   --red: light-dark(#c01818, #ff7a6e);   /* the cat's tie; also hyperref's link colour */
   --blue: light-dark(#1f4fa8, #86aef0);
@@ -43,6 +44,7 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 .tight li + li { margin-top: .3rem; }
 footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 1rem 0 3rem; font-size: 1.0625rem; }
 footer p { hyphens: none; }
+footer button { padding: 0; }
 button { font: inherit; font-size: 1.0625rem; color: var(--red); background: none; border: 0; padding: .35rem 0; cursor: pointer; }
 button:hover { outline: 1px solid var(--red); outline-offset: 2px; }
 button[aria-pressed="true"] { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Background from "../components/Background.astro";
 import { person } from "../data/site";
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -22,6 +23,7 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
     <meta property="og:url" content={new URL(here, Astro.site)} />
   </head>
   <body>
+    <Background />
     <a class="skip" href="#main">Skip to content</a>
     <nav aria-label="Main">
       {links.map(([href, text]) => <a href={href} aria-current={href === here ? "page" : undefined}>{text}</a>)}
@@ -32,6 +34,7 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
         <a href={`mailto:${person.email}`}>{person.email}</a><br />
         <a href={person.github}>GitHub</a>, <a href={person.linkedin}>LinkedIn</a>, <a href={person.instagram}>Instagram</a>
       </p>
+      <p class="muted">The dots behind this page are a small universe growing structure (2D Zel'dovich approximation). <button id="web-toggle" hidden>Stop the background</button></p>
     </footer>
   </body>
 </html>

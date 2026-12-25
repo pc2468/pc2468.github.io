@@ -1,0 +1,71 @@
+---
+// Animated page background. The physics is in src/lib/zeldovich.ts.
+---
+<canvas id="web" aria-hidden="true"></canvas>
+
+<script>
+  import { waves, psi } from "../lib/zeldovich";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("#web")!;
+  const ctx = canvas.getContext("2d")!;
+  const toggle = document.querySelector<HTMLButtonElement>("#web-toggle")!;
+  const GROW = 40, HOLD = 8, FADE = 2.5;     // seconds
+  const D0 = 0.3, D1 = 1.15;                 // growth factor at the start and end
+  let w = 0, h = 0, dot = 1.4, q = new Float32Array(0), p = new Float32Array(0), t = 0, last = 0;
+  let running = localStorage.getItem("background") !== "off" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function seed() {
+    const margin = 90, W = w + 2 * margin, H = h + 2 * margin;
+    const gap = Math.max(9, Math.sqrt(W * H / 15000));   // at most about 15 000 particles
+    const field = waves(), a: number[] = [], b: number[] = [];
+    for (let y = -margin; y < h + margin; y += gap) for (let x = -margin; x < w + margin; x += gap) {
+      a.push(x, y); b.push(...psi(field, x, y));
+    }
+    q = Float32Array.from(a); p = Float32Array.from(b);
+  }
+  function draw() {
+    const D = D0 + (D1 - D0) * Math.min(t / GROW, 1);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = Math.max(0, Math.min(1, t / FADE, (GROW + HOLD - t) / FADE));
+    ctx.fillStyle = getComputedStyle(canvas).color;
+    for (let i = 0; i < q.length; i += 2) ctx.fillRect(q[i] + D * p[i], q[i + 1] + D * p[i + 1], dot, dot);
+  }
+  function resize() {
+    if (innerWidth === w && Math.abs(innerHeight - h) < 120) return;   // ignore a phone's address bar
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight + (innerWidth < 700 ? 120 : 0);
+    canvas.width = w * d; canvas.height = h * d;
+    canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    seed(); draw();
+  }
+  function frame(now: number) {
+    if (!running) return;
+    if (now - last > 30) {                   // about 30 frames a second is plenty here
+      t += Math.min((now - last) / 1000, 0.1); last = now;
+      if (t > GROW + HOLD) { t = 0; seed(); }
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+  function set(on: boolean) {
+    running = on;
+    toggle.textContent = on ? "Stop the background" : "Start the background";
+    if (on) { last = performance.now(); requestAnimationFrame(frame); }
+  }
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => { set(!running); localStorage.setItem("background", running ? "on" : "off"); });
+  addEventListener("resize", resize);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  t = running ? GROW * 0.35 : GROW * 0.8;    // open with some structure already there
+  resize(); set(running);
+</script>
+
+<style>
+  canvas {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    color: var(--dust);
+    /* faint behind the text column, full strength in the margins */
+    mask-image: linear-gradient(to right, #000 calc(50% - 34rem), #0004 calc(50% - 22rem), #0004 calc(50% + 22rem), #000 calc(50% + 34rem));
+  }
+</style>
