@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import NBody from "../components/NBody.astro";
 import photos from "../data/photos.json";
-import { person, labs, projects, education, schools, tools, friend } from "../data/site";
+import { person, labs, projects, education, schools, tools } from "../data/site";
 const lead = photos.find((p) => p.id === "street-at-sunset")!;
 const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].map((id) => photos.find((p) => p.id === id)!);
 ---
@@ -59,10 +59,8 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   </section>
 
   <section class="row">
-    <h2><span>5</span>Not physics</h2>
-    <div>
-      <p>I take photos, mostly of mountains and weather. I also draw figures in TikZ, for the work of my friend <a href={friend.href}>{friend.name}</a>.</p>
-    </div>
+    <h2><span>5</span>Photography</h2>
+    <p>I take photos, mostly of mountains and weather.</p>
   </section>
 
   <figure>
@@ -71,6 +69,12 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
     </div>
     <figcaption><b>Figure 2.</b> Boathouses, a mountain lake, the August 2026 eclipse and a gorge. <a href="/photography/">More photos</a>.</figcaption>
   </figure>
+
+  <section class="row">
+    <h2><span>6</span>TikZ</h2>
+    <p>I also draw physics figures in TikZ, by hand.</p>
+  </section>
+
   <figure>
     <div class="tikz">
       {["de-sitter-flat-slicing", "comoving-horizon", "embedding-null-cone"].map((id) => <a href="/tikz/"><img class="ink" src={`/figures/${id}.svg`} alt={`TikZ diagram: ${id.replaceAll("-", " ")}`} loading="lazy" /></a>)}
@@ -84,6 +88,7 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   .top img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1.1rem; }
   .top p { font-size: 1.3125rem; }
+  section + figure { margin-top: 1.75rem; }
   .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   .tikz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
