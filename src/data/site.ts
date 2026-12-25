@@ -74,7 +74,7 @@ export const figures = [
 
 export const education = [
   { title: "MSc Astrophysics", place: "LMU Munich", period: "April 2026 – present" },
-  { title: "BSc Physics", place: "Savitribai Phule Pune University", period: "2020 – 2023", detail: "CGPA 8.63 / 10" },
+  { title: "BSc Physics", place: "Savitribai Phule Pune University", period: "2020 – 2023" },
 ];
 
 export const tools = "Python, NumPy, SciPy, Matplotlib, C, C++, CAMB, CIGALE, Geant4, LaTeX, Mathematica, Linux";
