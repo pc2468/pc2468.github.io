@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4 # Updated from v3
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4 # Updated from v3
+        uses: actions/setup-node@v7 # Updated from v3
         with:
           # Use the Node.js version from your project's .nvmrc or package.json
           # This is better than hardcoding the version
