@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { waves, psi, lens } from "../src/lib/zeldovich.ts";
+import { waves, psi } from "../src/lib/zeldovich.ts";
 
 let seed = 7;
 const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -21,10 +21,4 @@ test("the linear density contrast has rms 1 at D = 1", () => {
     }
   }
   assert.ok(Math.abs(Math.sqrt(sum / n) - 1) < 0.05);
-});
-
-test("lens: ring at beta = 0, solves the lens equation, vanishes far away", () => {
-  assert.equal(lens(0, 80), 80);
-  for (const beta of [5, 60, 300]) assert.ok(Math.abs(lens(beta, 80) - 80 ** 2 / lens(beta, 80) - beta) < 1e-9);
-  assert.ok(Math.abs(lens(1e5, 80) - 1e5) < 0.1);
 });

@@ -1,27 +1,22 @@
 ---
 // Animated page background. The physics is in src/lib/zeldovich.ts.
-// The pointer acts as a gravitational lens on the dots.
 ---
 <canvas id="web" aria-hidden="true"></canvas>
 
 <script>
-  import { waves, psi, lens } from "../lib/zeldovich";
+  import { waves, psi } from "../lib/zeldovich";
 
   const canvas = document.querySelector<HTMLCanvasElement>("#web")!;
   const ctx = canvas.getContext("2d")!;
   const toggle = document.querySelector<HTMLButtonElement>("#web-toggle")!;
-  const colour = getComputedStyle(document.documentElement).getPropertyValue("--dust").trim();
   const GROW = 40, HOLD = 8, FADE = 2.5;     // seconds
   const D0 = 0.3, D1 = 1.15;                 // growth factor at the start and end
-  const RING = 40;                           // Einstein radius of the pointer [px]
-  let w = 0, h = 0, t = 0, last = 0;
-  let q = new Float32Array(0), p = new Float32Array(0);
-  let mx = 0, my = 0, near = false, ring = 0;
+  let w = 0, h = 0, dot = 1.4, q = new Float32Array(0), p = new Float32Array(0), t = 0, last = 0;
   let running = localStorage.getItem("background") !== "off" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function seed() {
     const margin = 90, W = w + 2 * margin, H = h + 2 * margin;
-    const gap = Math.max(9, Math.sqrt(W * H / 15000));   // at most about 15 000 dots
+    const gap = Math.max(9, Math.sqrt(W * H / 15000));   // at most about 15 000 particles
     const field = waves(), a: number[] = [], b: number[] = [];
     for (let y = -margin; y < h + margin; y += gap) for (let x = -margin; x < w + margin; x += gap) {
       a.push(x, y); b.push(...psi(field, x, y));
@@ -30,18 +25,10 @@
   }
   function draw() {
     const D = D0 + (D1 - D0) * Math.min(t / GROW, 1);
-    const fade = Math.max(0, Math.min(1, t / FADE, (GROW + HOLD - t) / FADE));
     ctx.clearRect(0, 0, w, h);
-    ctx.globalAlpha = fade;
-    ctx.fillStyle = colour;
-    for (let i = 0; i < q.length; i += 2) {
-      let x = q[i] + D * p[i], y = q[i + 1] + D * p[i + 1];
-      if (ring > 1) {
-        const dx = x - mx, dy = y - my, beta = Math.hypot(dx, dy) || 1e-6, theta = lens(beta, ring);
-        x = mx + theta / beta * dx; y = my + theta / beta * dy;
-      }
-      ctx.fillRect(x, y, 1.4, 1.4);
-    }
+    ctx.globalAlpha = Math.max(0, Math.min(1, t / FADE, (GROW + HOLD - t) / FADE));
+    ctx.fillStyle = getComputedStyle(canvas).color;
+    for (let i = 0; i < q.length; i += 2) ctx.fillRect(q[i] + D * p[i], q[i + 1] + D * p[i + 1], dot, dot);
   }
   function resize() {
     if (innerWidth === w && Math.abs(innerHeight - h) < 160) return;   // ignore a phone's address bar
@@ -54,11 +41,8 @@
   }
   function frame(now: number) {
     if (!running) return;
-    const lensing = near || ring > 1;
-    if (now - last > (lensing ? 14 : 30)) {  // 30 frames a second, more while the pointer moves things
-      const dt = Math.min((now - last) / 1000, 0.1);
-      last = now; t += dt;
-      ring += ((near ? RING : 0) - ring) * (1 - Math.exp(-dt / 0.5));
+    if (now - last > 30) {                   // about 30 frames a second is plenty here
+      t += Math.min((now - last) / 1000, 0.1); last = now;
       if (t > GROW + HOLD) { t = 0; seed(); }
       draw();
     }
@@ -66,17 +50,9 @@
   }
   function set(on: boolean) {
     running = on;
-    toggle.textContent = on ? "Pause background" : "Play background";
+    toggle.textContent = on ? "Stop the background" : "Start the background";
     if (on) { last = performance.now(); requestAnimationFrame(frame); }
   }
-  const point = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; near = true; };
-  const leave = () => { near = false; };
-  addEventListener("pointermove", point, { passive: true });
-  addEventListener("pointerdown", point, { passive: true });
-  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") leave(); });
-  addEventListener("pointercancel", leave);
-  document.documentElement.addEventListener("pointerleave", leave);
-
   toggle.hidden = false;
   toggle.addEventListener("click", () => { set(!running); localStorage.setItem("background", running ? "on" : "off"); });
   addEventListener("resize", resize);
@@ -87,7 +63,8 @@
 <style>
   canvas {
     position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    /* faint behind the text, full strength in the margins */
+    color: var(--dust);
+    /* faint behind the text column, full strength in the margins */
     mask-image: linear-gradient(to right, #000 calc(50% - 38rem), #0004 calc(50% - 30rem), #0004 calc(50% + 30rem), #000 calc(50% + 38rem));
   }
 </style>

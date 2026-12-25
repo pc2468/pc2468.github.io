@@ -66,9 +66,10 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 .glass:active, button:active, button[aria-pressed="true"] { color: var(--accent); background-color: #f29a7a33; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 5rem; padding-bottom: 2.5rem; font-size: 1.0625rem; color: var(--muted); }
+footer p { flex: 1 0 100%; margin: 0; }
 footer div { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
-footer button { font-size: inherit; line-height: inherit; color: inherit; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-footer button:hover { background: none; }
+footer button { font-size: inherit; line-height: inherit; color: var(--accent); padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+footer button:hover { background: none; color: var(--text); }
 footer button:active { background: none; color: var(--accent); }
 
 @media (max-width: 47.9rem) {

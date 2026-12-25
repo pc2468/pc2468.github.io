@@ -30,10 +30,3 @@ export function psi(w: Wave[], x: number, y: number): [number, number] {
   }
   return [px, py];
 }
-
-/** Point-mass gravitational lens: where a source at angle beta from the lens is seen.
- *  Solves beta = theta - thetaE^2 / theta for the outer image. (The faint inner image
- *  is left out.) A source right behind the lens becomes a ring of radius thetaE. */
-export function lens(beta: number, thetaE: number): number {
-  return (beta + Math.sqrt(beta * beta + 4 * thetaE * thetaE)) / 2;
-}

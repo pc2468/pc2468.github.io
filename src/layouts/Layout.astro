@@ -35,14 +35,12 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
     </header>
     <main id="main"><slot /></main>
     <footer>
+      <p>The dots behind this page are a small universe growing structure (2D Zel'dovich approximation). <button id="web-toggle" hidden>Stop the background</button></p>
       <div>
         <a href={`mailto:${person.email}`}>Email me</a>
         <a href={person.github}>GitHub</a>
       </div>
-      <div>
-        <button id="web-toggle" hidden>Pause background</button>
-        <span>Last updated {updated}</span>
-      </div>
+      <span>Last updated {updated}</span>
     </footer>
   </body>
 </html>
