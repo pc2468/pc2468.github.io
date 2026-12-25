@@ -15,7 +15,7 @@
     </span>
   </div>
   <figcaption>
-    <b>Figure 1.</b> Gravity, running live in your browser. <strong>Click or tap in the figure to add more masses</strong> (up to five) and see how the bodies interact with them.
+    <b>Figure 1.</b> Gravity, running live in your browser. Click or tap in the figure to add more masses (up to five) and see how the bodies interact with them.
     <span id="note"></span> <span class="energy">Energy error so far: <span id="err">0</span>.</span>
   </figcaption>
 </figure>
@@ -38,7 +38,7 @@
   let running = true, visible = true, scale = 1, w = 0, h = 0;
   let trail: number[][] = [];
   const css = getComputedStyle(document.documentElement);
-  const [ink, coral, sky, gold] = ["--text", "--coral", "--sky", "--gold"].map((v) => css.getPropertyValue(v).trim());
+  const [ink, accent, grey] = ["--text", "--accent", "--dust"].map((v) => css.getPropertyValue(v).trim());
 
   function dot(x: number, y: number, r: number, colour: string) {
     ctx.fillStyle = colour;
@@ -47,17 +47,17 @@
   function draw() {
     if (!s || !w) return;
     ctx.clearRect(0, 0, w, h);
-    const heavy = s.m.length, n = s.x.length / 2, three = [coral, sky, gold];
+    const heavy = s.m.length, n = s.x.length / 2, three = [accent, grey, ink];
     trail.forEach((x, k) => {
       ctx.globalAlpha = 0.5 * k / trail.length;
       for (let i = 0; i < 3; i++) dot(x[2 * i], x[2 * i + 1], 1.5, three[i]);
     });
     ctx.globalAlpha = 0.8;
-    for (let i = heavy; i < n; i++) dot(s.x[2 * i], s.x[2 * i + 1], 1.1, i - heavy < (n - heavy) / 2 ? coral : sky);
+    for (let i = heavy; i < n; i++) dot(s.x[2 * i], s.x[2 * i + 1], 1.1, i - heavy < (n - heavy) / 2 ? accent : grey);
     ctx.globalAlpha = 1;
     for (let i = 0; i < heavy; i++) {
       const own = i < heavy - added;
-      dot(s.x[2 * i], s.x[2 * i + 1], !own || name === "eight" ? 6 : name === "galaxies" ? 4 : 1.8, !own ? gold : name === "eight" ? three[i] : ink);
+      dot(s.x[2 * i], s.x[2 * i + 1], !own || name === "eight" ? 6 : name === "galaxies" ? 4 : 1.8, own && name === "eight" ? three[i] : ink);
     }
   }
   function showError() {
@@ -129,7 +129,6 @@
     mask: linear-gradient(to right, #0000, #000 8%, #000 92%, #0000), linear-gradient(#0000, #000 10%, #000 90%, #0000); mask-composite: intersect; }
   .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 1rem; }
   .controls span { display: flex; flex-wrap: wrap; gap: .6rem; }
-  strong { font-weight: 400; color: var(--gold); }
   .energy { white-space: nowrap; }
   figcaption :global(sup) { line-height: 0; font-size: .75em; }
 </style>

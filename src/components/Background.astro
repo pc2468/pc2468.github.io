@@ -5,57 +5,52 @@
 <canvas id="web" aria-hidden="true"></canvas>
 
 <script>
-  import { waves, psi, delta, lens } from "../lib/zeldovich";
+  import { waves, psi, lens } from "../lib/zeldovich";
 
   const canvas = document.querySelector<HTMLCanvasElement>("#web")!;
   const ctx = canvas.getContext("2d")!;
   const toggle = document.querySelector<HTMLButtonElement>("#web-toggle")!;
-  const css = getComputedStyle(document.documentElement);
-  const colours = ["--sky", "--coral", "--gold"].map((v) => css.getPropertyValue(v).trim());
-  const alphas = [0.8, 0.9, 1];             // empty regions, walls, densest knots
-  const GROW = 40, HOLD = 8, FADE = 2.5;     // seconds
+  const colour = getComputedStyle(document.documentElement).getPropertyValue("--dust").trim();
+  const GROW = 100, HOLD = 10, FADE = 4;     // seconds
   const D0 = 0.3, D1 = 1.15;                 // growth factor at the start and end
-  const RING = 75;                           // Einstein radius of the pointer [px]
-  const SOURCE = 5;                          // width a dot is given when it is lensed [px]
+  const RING = 42;                           // Einstein radius of the pointer [px]
+  const SOURCE = 3;                          // width a dot is given when it is lensed [px]
   let w = 0, h = 0, t = 0, last = 0;
-  let groups: { q: Float32Array; p: Float32Array }[] = [];
+  let q = new Float32Array(0), p = new Float32Array(0);
   let mx = 0, my = 0, near = false, ring = 0;
   let running = localStorage.getItem("background") !== "off" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function seed() {
     const margin = 90, W = w + 2 * margin, H = h + 2 * margin;
     const gap = Math.max(9, Math.sqrt(W * H / 15000));   // at most about 15 000 dots
-    const field = waves(), q: number[][] = [[], [], []], p: number[][] = [[], [], []];
+    const field = waves(), a: number[] = [], b: number[] = [];
     for (let y = -margin; y < h + margin; y += gap) for (let x = -margin; x < w + margin; x += gap) {
-      const d = delta(field, x, y), g = d < 0.3 ? 0 : d < 1.3 ? 1 : 2;
-      q[g].push(x, y); p[g].push(...psi(field, x, y));
+      a.push(x, y); b.push(...psi(field, x, y));
     }
-    groups = q.map((a, g) => ({ q: Float32Array.from(a), p: Float32Array.from(p[g]) }));
+    q = Float32Array.from(a); p = Float32Array.from(b);
   }
   function draw() {
     const D = D0 + (D1 - D0) * Math.min(t / GROW, 1);
     const fade = Math.max(0, Math.min(1, t / FADE, (GROW + HOLD - t) / FADE));
     ctx.clearRect(0, 0, w, h);
-    ctx.lineWidth = 1.5;
-    groups.forEach(({ q, p }, g) => {
-      ctx.globalAlpha = fade * alphas[g];
-      ctx.fillStyle = ctx.strokeStyle = colours[g];
-      ctx.beginPath();
-      for (let i = 0; i < q.length; i += 2) {
-        let x = q[i] + D * p[i], y = q[i + 1] + D * p[i + 1];
-        if (ring > 1) {
-          const dx = x - mx, dy = y - my, beta = Math.hypot(dx, dy) || 1e-6, theta = lens(beta, ring);
-          x = mx + theta / beta * dx; y = my + theta / beta * dy;
-          if (beta < 2.5 * ring) {           // close in, a source is stretched into an arc
-            const a = Math.atan2(dy, dx), half = Math.min(SOURCE / (2 * beta), Math.PI) * (ring / RING) * (1 - beta / (2.5 * ring));
-            ctx.moveTo(mx + theta * Math.cos(a - half), my + theta * Math.sin(a - half));
-            ctx.arc(mx, my, theta, a - half, a + half);
-          }
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = ctx.strokeStyle = colour;
+    ctx.beginPath();
+    for (let i = 0; i < q.length; i += 2) {
+      let x = q[i] + D * p[i], y = q[i + 1] + D * p[i + 1];
+      if (ring > 1) {
+        const dx = x - mx, dy = y - my, beta = Math.hypot(dx, dy) || 1e-6, theta = lens(beta, ring);
+        x = mx + theta / beta * dx; y = my + theta / beta * dy;
+        if (beta < 2.5 * ring) {           // close in, a source is stretched into an arc
+          const a = Math.atan2(dy, dx), half = Math.min(SOURCE / (2 * beta), Math.PI) * (ring / RING) * (1 - beta / (2.5 * ring));
+          ctx.moveTo(mx + theta * Math.cos(a - half), my + theta * Math.sin(a - half));
+          ctx.arc(mx, my, theta, a - half, a + half);
         }
-        ctx.fillRect(x, y, 1.6, 1.6);
       }
-      ctx.stroke();
-    });
+      ctx.fillRect(x, y, 1.3, 1.3);
+    }
+    ctx.stroke();
   }
   function resize() {
     if (innerWidth === w && Math.abs(innerHeight - h) < 160) return;   // ignore a phone's address bar
@@ -72,11 +67,8 @@
     if (now - last > (lensing ? 14 : 30)) {  // 30 frames a second, more while the pointer moves things
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now; t += dt;
-      ring += ((near ? RING : 0) - ring) * (1 - Math.exp(-dt / 0.18));
+      ring += ((near ? RING : 0) - ring) * (1 - Math.exp(-dt / 0.5));
       if (t > GROW + HOLD) { t = 0; seed(); }
-      canvas.style.setProperty("--glow", `${ring * 3}px`);
-      canvas.style.setProperty("--mx", `${mx}px`);
-      canvas.style.setProperty("--my", `${my}px`);
       draw();
     }
     requestAnimationFrame(frame);
@@ -104,9 +96,8 @@
 <style>
   canvas {
     position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    /* faint behind the text, stronger around the pointer and in the margins */
-    mask-image:
-      radial-gradient(circle var(--glow, 0px) at var(--mx, 0) var(--my, 0), #000a, #0000),
-      linear-gradient(to right, #000 calc(50% - 38rem), #0006 calc(50% - 30rem), #0006 calc(50% + 30rem), #000 calc(50% + 38rem));
+    opacity: .55;
+    /* fainter still behind the text */
+    mask-image: linear-gradient(to right, #000 calc(50% - 40rem), #0006 calc(50% - 30rem), #0006 calc(50% + 30rem), #000 calc(50% + 40rem));
   }
 </style>

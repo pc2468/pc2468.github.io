@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { waves, psi, delta, lens } from "../src/lib/zeldovich.ts";
+import { waves, psi, lens } from "../src/lib/zeldovich.ts";
 
 let seed = 7;
 const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -21,12 +21,6 @@ test("the linear density contrast has rms 1 at D = 1", () => {
     }
   }
   assert.ok(Math.abs(Math.sqrt(sum / n) - 1) < 0.05);
-});
-
-test("delta equals -div(psi)", () => {
-  const w = waves(70, 110, 620, random), h = 1e-3, x = 210, y = -45;
-  const div = (psi(w, x + h, y)[0] - psi(w, x - h, y)[0] + psi(w, x, y + h)[1] - psi(w, x, y - h)[1]) / (2 * h);
-  assert.ok(Math.abs(delta(w, x, y) + div) < 1e-6);
 });
 
 test("lens: ring at beta = 0, solves the lens equation, vanishes far away", () => {
