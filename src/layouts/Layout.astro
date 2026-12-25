@@ -1,14 +1,10 @@
 ---
-import "@fontsource-variable/geist";
 import "../styles/global.css";
 import { person } from "../data/site";
-
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const here = Astro.url.pathname;
-const main = [["/", "About"], ["/work/", "Labs and projects"], ["/Pc_Msc_Cv.pdf", "CV"]];
-const hobbies = [["/photography/", "Photography"], ["/tikz/", "TikZ"]];
-const contact = [[`mailto:${person.email}`, "Email"], [person.github, "GitHub"], [person.linkedin, "LinkedIn"], [person.instagram, "Instagram"]];
+const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"], ["/tikz/", "TikZ"]];
 ---
 <!doctype html>
 <html lang="en">
@@ -18,7 +14,8 @@ const contact = [[`mailto:${person.email}`, "Email"], [person.github, "GitHub"],
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(here, Astro.site)} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/cat.webp" />
+    <link rel="preload" href="/fonts/cm-book.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -26,22 +23,15 @@ const contact = [[`mailto:${person.email}`, "Email"], [person.github, "GitHub"],
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="side">
-        <a class="name" href="/">{person.name}</a>
-        <p>{person.role}</p>
-        <nav aria-label="Main">
-          {[["", main], ["Hobbies", hobbies], ["Contact", contact]].map(([label, links]) => (
-            <ul>
-              {label && <li class="group">{label}</li>}
-              {(links as string[][]).map(([href, text]) => (
-                <li><a href={href} aria-current={href === here ? "page" : undefined}>{text}</a></li>
-              ))}
-            </ul>
-          ))}
-        </nav>
-      </header>
-      <main id="main"><slot /></main>
-    </div>
+    <nav aria-label="Main">
+      {links.map(([href, text]) => <a href={href} aria-current={href === here ? "page" : undefined}>{text}</a>)}
+    </nav>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>
+        <a href={`mailto:${person.email}`}>{person.email}</a><br />
+        <a href={person.github}>GitHub</a>, <a href={person.linkedin}>LinkedIn</a>, <a href={person.instagram}>Instagram</a>
+      </p>
+    </footer>
   </body>
 </html>
