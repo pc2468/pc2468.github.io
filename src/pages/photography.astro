@@ -1,0 +1,82 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import photos from "../data/photos.json";
+const month = (d: string) => new Date(`${d}-15`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+---
+<Layout title="Photography, Prathamesh Changde" description="Photographs of mountains, weather and light by Prathamesh Changde." image={`/photos/${photos[2].id}.webp`}>
+  <Nav slot="header" />
+  <div class="wrap">
+    <h1>Photography</h1>
+    <p class="lead">Mountains, weather and light, plus one eclipse. Select a photo to see it large.</p>
+    <div class="grid">
+      {photos.map((p) => (
+        <figure id={p.id}>
+          <a href={`/photos/${p.id}.webp`} data-caption={[p.title, month(p.date), p.camera].filter(Boolean).join(" · ")}>
+            <img src={`/photos/${p.id}-small.webp`} alt={p.alt} width={p.width} height={p.height} loading="lazy" />
+          </a>
+          <figcaption>{p.title} <span class="muted">{month(p.date)}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <dialog aria-label="Photo viewer">
+    <img alt="" />
+    <div class="bar">
+      <p aria-live="polite"></p>
+      <button data-step="-1">Previous</button>
+      <button data-step="1">Next</button>
+      <button data-close>Close</button>
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  // Without JavaScript the links simply open the large file.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("figure a")];
+  const dialog = document.querySelector("dialog")!;
+  const image = dialog.querySelector("img")!;
+  const caption = dialog.querySelector("p")!;
+  let current = 0;
+  const show = (i: number) => {
+    current = (i + links.length) % links.length;
+    image.src = links[current].href;
+    image.alt = links[current].querySelector("img")!.alt;
+    caption.textContent = links[current].dataset.caption ?? "";
+  };
+  links.forEach((a, i) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    show(i);
+    dialog.showModal();
+  }));
+  dialog.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (t === dialog || t.closest("[data-close]")) dialog.close();
+    const step = t.closest<HTMLElement>("[data-step]")?.dataset.step;
+    if (step) show(current + Number(step));
+  });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  dialog.addEventListener("close", () => links[current].focus());
+</script>
+
+<style>
+  h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin-top: 2.5rem; }
+  .lead { margin-top: .75rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; margin-top: 2.5rem; }
+  .grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  figcaption { margin-top: .6rem; line-height: 1.4; }
+  figcaption span { display: block; font-size: 1rem; }
+  dialog { color-scheme: dark; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1rem; border: 0; background: #0b0e14; color: #f3f0ea; }
+  dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+  dialog img { width: 100%; height: 100%; object-fit: contain; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .bar p { flex: 1 1 18rem; font-size: 1rem; }
+  button { font: inherit; font-size: 1rem; color: inherit; background: none; border: 1px solid #59616f; border-radius: 4px; padding: .45rem .9rem; cursor: pointer; }
+  button:hover { background: #1d232e; }
+  @media (max-width: 44rem) { .grid { grid-template-columns: 1fr 1fr; gap: 1.5rem .9rem; } }
+</style>

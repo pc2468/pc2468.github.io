@@ -1,26 +1,115 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import GlassHeader from "@/components/GlassHeader";
-import HeroSection from "@/components/HeroSection";
-import EducationSection from "@/components/EducationSection";
-import InterestsSection from "@/components/InterestsSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import SkillsSection from "@/components/SkillsSection";
-import EventsSection from "@/components/EventsSection";
-
-import Footer from "@/components/Footer";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import photos from "../data/photos.json";
+import { person, projects, figures, education, schools, tools } from "../data/site";
+const teaser = photos.slice(0, 4);
 ---
+<Layout title={`${person.name}, astrophysics`} description={`${person.role}. ${person.intro}`}>
+  <header slot="header" class="hero">
+    <Nav />
+    <div class="wrap intro">
+      <h1>{person.name}</h1>
+      <p class="role">{person.role}</p>
+      <p>{person.intro}</p>
+    </div>
+  </header>
 
-<Layout>
-  <GlassHeader client:only="react" />
-  <main class="min-h-screen">
-    <HeroSection client:only="react" />
-    <EducationSection client:only="react" />
-    <InterestsSection client:only="react" />
-    <ExperienceSection client:only="react" />
-    <SkillsSection client:only="react" />
-    <EventsSection client:only="react" />
-    
-  </main>
-  <Footer client:only="react" />
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <div class="rows">
+      {projects.map((p) => (
+        <article>
+          <div>
+            <h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+            <p class="muted">{p.note}</p>
+          </div>
+          <p>{p.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="figures" class="wrap">
+    <h2>Figures in TikZ</h2>
+    <p class="lead">Cosmology and relativity diagrams that I redrew in LaTeX from reference images. The <a href="https://github.com/pc2468/LaTeX/tree/main/tikz">source files</a> are on GitHub.</p>
+    <div class="figures">
+      {figures.map((f) => (
+        <figure>
+          <a href={`/figures/${f.id}.svg`}><img src={`/figures/${f.id}.svg`} alt={`Diagram: ${f.title}`} loading="lazy" /></a>
+          <figcaption>{f.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="photography" class="wrap">
+    <h2>Photography</h2>
+    <p class="lead">Mostly mountains, weather and light. <a href="/photography/">See all {photos.length} photos</a>.</p>
+    <div class="teaser">
+      {teaser.map((p) => (
+        <a href={`/photography/#${p.id}`}><img src={`/photos/${p.id}-small.webp`} alt={p.alt} width={p.width} height={p.height} loading="lazy" /></a>
+      ))}
+    </div>
+  </section>
+
+  <section id="background" class="wrap">
+    <h2>Background</h2>
+    <div class="rows">
+      {education.map((e) => (
+        <article>
+          <div>
+            <h3>{e.title}</h3>
+            <p class="muted">{e.period}</p>
+          </div>
+          <p>{e.place}{e.detail && <span class="muted"><br />{e.detail}</span>}</p>
+        </article>
+      ))}
+      <article>
+        <h3>Tools</h3>
+        <p>{tools}</p>
+      </article>
+      <article>
+        <h3>Schools and workshops</h3>
+        <ul class="schools">
+          {schools.map((s) => <li>{s.name} <span class="muted">{s.by}, {s.date}</span></li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    color-scheme: dark;
+    color: #f3f0ea;
+    min-height: min(38rem, 86vh);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to top, #0b0e14 5%, #0b0e14b8 48%, #0b0e1466), url("/cosmic-web.jpg") center / cover #0b0e14;
+  }
+  .hero :global(nav a) { color: inherit; }
+  .intro { margin-top: auto; padding-block: 5rem 3rem; }
+  .intro p { max-width: 38rem; font-size: 1.25rem; }
+  h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); letter-spacing: -.02em; }
+  .intro .role { margin-block: .75rem 1rem; color: #f0bd80; }
+  section { padding-top: 4.5rem; }
+  .lead { max-width: 40rem; margin-top: .75rem; }
+  .rows { margin-top: 1.5rem; }
+  article { display: grid; grid-template-columns: 5fr 7fr; gap: .5rem 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  article > :last-child { max-width: 38rem; }
+  .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; margin-top: 2rem; }
+  .figures a { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 1.25rem; background: #fff; border: 1px solid var(--line); }
+  .figures img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  figcaption { margin-top: .6rem; font-size: 1rem; }
+  .teaser { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+  .teaser img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .schools { list-style: none; display: grid; gap: .75rem; }
+  .schools span { display: block; font-size: 1rem; }
+  @media (max-width: 44rem) {
+    article { grid-template-columns: 1fr; }
+    .figures, .teaser { grid-template-columns: 1fr 1fr; gap: 1.25rem .9rem; }
+    .figures { grid-template-columns: 1fr; }
+    section { padding-top: 3.5rem; }
+  }
+</style>

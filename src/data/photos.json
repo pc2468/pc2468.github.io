@@ -1,0 +1,128 @@
+[
+  {
+    "id": "partial-solar-eclipse",
+    "title": "Partial solar eclipse",
+    "alt": "Composite of six crescent Suns, orange and white, on a black sky",
+    "date": "2026-08",
+    "camera": "",
+    "width": 1012,
+    "height": 1800
+  },
+  {
+    "id": "moon-through-branches",
+    "title": "Moon through bare branches",
+    "alt": "Small crescent Moon in a blue dusk sky framed by bare trees",
+    "date": "2026-12",
+    "camera": "Galaxy S24 · 69 mm equiv. · f/2.4 · 1/299 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "street-at-sunset",
+    "title": "Street at sunset",
+    "alt": "Pink clouds and an orange horizon above a city street",
+    "date": "2026-08",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/131 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "boathouses",
+    "title": "Boathouses",
+    "alt": "Two dark wooden boathouses on a green lake below a forested cliff",
+    "date": "2026-05",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/2880 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "gorge",
+    "title": "Gorge",
+    "alt": "Pale blue river running between steep mossy rock walls",
+    "date": "2026-07",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/182 s · ISO 40",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "first-snow",
+    "title": "First snow",
+    "alt": "Street lamp lighting snow-covered bushes and a bicycle at night",
+    "date": "2026-11",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/100 s · ISO 640",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "lake-and-peaks",
+    "title": "Lake and peaks",
+    "alt": "Mountain lake with snowy peaks seen through trees",
+    "date": "2026-05",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/3333 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "railway-line",
+    "title": "Railway line",
+    "alt": "Railway track leading towards mountains under heavy cloud",
+    "date": "2026-07",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "dandelion",
+    "title": "Dandelion",
+    "alt": "Close-up of a dandelion seed head against green grass",
+    "date": "2026-05",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/1250 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "white-water",
+    "title": "White water",
+    "alt": "Fast river breaking over boulders in a rocky gorge",
+    "date": "2026-07",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/182 s · ISO 80",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "ginkgo-trees",
+    "title": "Ginkgo trees",
+    "alt": "Yellow ginkgo trees beside a path under a deep blue sky",
+    "date": "2026-10",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/2500 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "river-path",
+    "title": "River path",
+    "alt": "Path beside a stream in a wooded valley with mountains behind",
+    "date": "2026-07",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/5000 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "fallen-leaves",
+    "title": "Fallen leaves",
+    "alt": "Ground covered with brown and yellow maple leaves",
+    "date": "2026-10",
+    "camera": "Galaxy S24 · 23 mm equiv. · f/1.8 · 1/50 s · ISO 400",
+    "width": 1350,
+    "height": 1800
+  },
+  {
+    "id": "stones-in-low-sun",
+    "title": "Stones in low sun",
+    "alt": "Pebbles on grass lit from the side by low winter sun",
+    "date": "2026-12",
+    "camera": "Galaxy S24 · 69 mm equiv. · f/2.4 · 1/520 s · ISO 25",
+    "width": 1350,
+    "height": 1800
+  }
+]

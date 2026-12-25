@@ -1,19 +1,7 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
 
-import react from "@astrojs/react";
-
-// https://astro.build/config
 export default defineConfig({
-  vite: {
-      plugins: [tailwindcss()],
-  },
-
-  integrations: [react()],
-
-  // This will disable the Astro Dev Toolbar
-  devToolbar: {
-    enabled: false,
-  },
+  site: "https://pc2468.github.io",
+  devToolbar: { enabled: false },
 });

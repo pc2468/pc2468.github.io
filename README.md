@@ -1,53 +1,33 @@
-# Portfolio – pc2468
+# pc2468.github.io
 
-This is the source code for my personal portfolio website:  
-[pc2468.github.io](https://pc2468.github.io)
+Source of my homepage, **[pc2468.github.io](https://pc2468.github.io)**: projects, TikZ figures and photography.
 
-Built with **Astro**, **React**, and **Tailwind CSS**, the site features modern animations, responsive design, and glassmorphism-inspired UI.  
+It is a static [Astro](https://astro.build) site with plain CSS. The only JavaScript is the photo viewer, and nothing is loaded from other servers.
 
----
+## Run it
 
-## Features
+Needs Node 24.
 
-- **Fast & Modern** – Astro + React for smooth rendering  
-- **Glassmorphism UI** – subtle transparent effects for a clean, futuristic look  
-- **Responsive** – works across desktop, tablet, and mobile  
-- **Custom Sections** – CV preview, research interests, events, and more  
-- **Easy Deployment** – optimized for GitHub Pages  
-
----
-
-## Build Guide
-
-If you’d like to see how I customized this portfolio step by step, I’ve written a short guide:  
-
-[How You Can Build It (PDF)](https://github.com/pc2468/pc2468.github.io/blob/main/How%20you%20can%20build%20it..pdf)  
-
-It covers:
-- The base repo I started from  
-- Which files I modified  
-- How I deployed it on GitHub Pages  
-
----
-
-## Setup & Development
-
-### Prerequisites
-- Node.js (v18+)  
-- npm / yarn / bun  
-
-### Installation
 ```bash
-git clone https://github.com/pc2468/pc2468.github.io
-cd pc2468.github.io
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+npm ci
+npm run dev      # local preview at http://localhost:4321
+npm run build    # writes dist/
 ```
 
-## Acknowledgments
-- Base template:[my-portfolio by rishikesh2003](https://github.com/rishikesh2003/my-portfolio)
-- Navbar inspiration:[Portfolio by Gothsec](https://github.com/Gothsec/Portfolio)
+Every push to `main` is built and published by [`deploy.yml`](.github/workflows/deploy.yml).
+
+## Change something
+
+| What | Where |
+| --- | --- |
+| Text, projects, education, links | `src/data/site.ts` |
+| Photos | Run the script in [Photography](https://github.com/pc2468/Photography); it writes `public/photos/` and `src/data/photos.json` |
+| TikZ figures | Build them in [LaTeX/tikz](https://github.com/pc2468/LaTeX/tree/main/tikz), copy the SVG to `public/figures/`, add a line in `site.ts` |
+| Header image | `scripts/cosmic_web.py` in [pc2468](https://github.com/pc2468/pc2468), then copy it to `public/` |
+| Colours and type | `src/styles/global.css` |
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The photos are mine; please ask before reusing them. The TikZ figures are redrawn from reference images whose original sources I do not know.
+
+An earlier version was based on [my-portfolio](https://github.com/rishikesh2003/my-portfolio) by Rishikesh S.
