@@ -1,6 +1,6 @@
 # pc2468.github.io
 
-Source of my homepage, **[pc2468.github.io](https://pc2468.github.io)**: what I study, lab work and projects, plus a page for hobbies.
+Source of my homepage, **[pc2468.github.io](https://pc2468.github.io)**: what I study, lab work, projects, photography and TikZ figures.
 
 It is a static [Astro](https://astro.build) site with plain CSS. The only JavaScript is the photo viewer, and nothing is loaded from other servers.
 
@@ -20,10 +20,10 @@ Every push to `main` is built and published by [`deploy.yml`](.github/workflows/
 
 | What | Where |
 | --- | --- |
-| Text, projects, education, links | `src/data/site.ts` |
+| Intro text | `src/pages/index.astro` |
+| Projects, labs, education, links | `src/data/site.ts` |
 | Photos | Run the script in [Photography](https://github.com/pc2468/Photography); it writes `public/photos/` and `src/data/photos.json` |
 | TikZ figures | Build them in [LaTeX/tikz](https://github.com/pc2468/LaTeX/tree/main/tikz), copy the SVG to `public/figures/`, add a line in `site.ts` |
-| Header image | `scripts/cosmic_web.py` in [pc2468](https://github.com/pc2468/pc2468), then copy it to `public/` |
 | Colours and type | `src/styles/global.css` |
 
 ## Licence

@@ -3,9 +3,7 @@
 
 export const person = {
   name: "Prathamesh Changde",
-  role: "MSc student in astrophysics at LMU Munich",
-  intro:
-    "I'm exploring options in N-body simulations and large-scale structure: how gravity turns a nearly smooth universe into a web of galaxies.",
+  role: "MSc Astrophysics, LMU Munich",
   email: "Prathamesh.Changde@campus.lmu.de",
   github: "https://github.com/pc2468",
   linkedin: "https://www.linkedin.com/in/pc2468/",
@@ -13,35 +11,30 @@ export const person = {
   cv: "/Pc_Msc_Cv.pdf",
 };
 
-export const about = [
-  "Simulations of the universe have had me hooked since school. It began with a simple why; these days the interesting part is how: how a few equations and a lot of particles end up looking like the sky.",
-  "Right now I am learning to use OpenGadget3, to run and understand N-body simulations of large-scale structure. This is personal study, and I am still working out which question to make my own.",
-];
-
 export const labs = [
   {
     title: "Halo mass function",
-    note: "Winter 2026/27",
+    note: "WiSe 2026/27",
     text: "Computed the mass variance with CAMB, implemented the Tinker et al. (2008) mass function, and compared it with IllustrisTNG300-1-Dark and SPTpol cluster counts.",
   },
   {
     title: "Strong lensing",
-    note: "Winter 2026/27",
+    note: "WiSe 2026/27",
     text: "Modelled the galaxy cluster Cl 0024+1654 from Hubble imaging and estimated its mass within the Einstein radius.",
   },
   {
     title: "Galaxy evolution",
-    note: "Winter 2026/27",
+    note: "WiSe 2026/27",
     text: "Fitted COSMOS2020 photometry with CIGALE to follow the star-forming main sequence with redshift.",
   },
   {
     title: "N-body galaxy mergers",
-    note: "Summer 2026",
+    note: "SoSe 2026",
     text: "Evolved 20,000-particle disk galaxies with the tree code VINE, followed a merger, and compared the cost of tree and direct summation.",
   },
   {
     title: "Numerical methods",
-    note: "Summer 2026",
+    note: "SoSe 2026",
     text: "Compared Euler, Runge–Kutta and stiff integrators on cosmological models, and wrote a Metropolis–Hastings sampler for galaxy-cluster mass and concentration.",
   },
 ];
@@ -61,7 +54,6 @@ export const projects = [
   },
 ];
 
-// Hobbies page
 export const friend = { name: "Chandra Prakash", href: "https://lunar-photon.github.io/" };
 
 export const figures = [

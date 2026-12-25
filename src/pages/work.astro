@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { labs, projects } from "../data/site";
+---
+<Layout title="Labs and projects, Prathamesh Changde" description="Astrophysics course labs at LMU Munich and personal projects.">
+  <h1>Labs and projects</h1>
+  <h2>Course labs at LMU</h2>
+  <p>Done in groups of two or three.</p>
+  <ul class="list">
+    {labs.map((l) => (
+      <li>
+        <div class="line"><h3>{l.title}</h3><span>{l.note}</span></div>
+        <p>{l.text}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Projects</h2>
+  <ul class="list">
+    {projects.map((p) => (
+      <li>
+        <div class="line"><h3><a href={p.href}>{p.title}</a></h3><span>{p.note}</span></div>
+        <p>{p.text}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>

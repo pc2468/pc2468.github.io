@@ -1,11 +1,14 @@
 ---
-import "@fontsource-variable/source-serif-4";
-import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/geist";
 import "../styles/global.css";
 import { person } from "../data/site";
 
-interface Props { title: string; description: string; image?: string }
-const { title, description, image = "/cosmic-web.jpg" } = Astro.props;
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const here = Astro.url.pathname;
+const main = [["/", "About"], ["/work/", "Labs and projects"], ["/Pc_Msc_Cv.pdf", "CV"]];
+const hobbies = [["/photography/", "Photography"], ["/tikz/", "TikZ"]];
+const contact = [[`mailto:${person.email}`, "Email"], [person.github, "GitHub"], [person.linkedin, "LinkedIn"], [person.instagram, "Instagram"]];
 ---
 <!doctype html>
 <html lang="en">
@@ -14,27 +17,31 @@ const { title, description, image = "/cosmic-web.jpg" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={new URL(here, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content={new URL(here, Astro.site)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <slot name="header" />
-    <main id="main"><slot /></main>
-    <footer>
-      <ul class="wrap">
-        <li><a href={`mailto:${person.email}`}>Email</a></li>
-        <li><a href={person.github}>GitHub</a></li>
-        <li><a href={person.linkedin}>LinkedIn</a></li>
-        <li><a href={person.instagram}>Instagram</a></li>
-        {person.cv && <li><a href={person.cv}>CV</a></li>}
-      </ul>
-    </footer>
+    <div class="page">
+      <header class="side">
+        <a class="name" href="/">{person.name}</a>
+        <p>{person.role}</p>
+        <nav aria-label="Main">
+          {[["", main], ["Hobbies", hobbies], ["Contact", contact]].map(([label, links]) => (
+            <ul>
+              {label && <li class="group">{label}</li>}
+              {(links as string[][]).map(([href, text]) => (
+                <li><a href={href} aria-current={href === here ? "page" : undefined}>{text}</a></li>
+              ))}
+            </ul>
+          ))}
+        </nav>
+      </header>
+      <main id="main"><slot /></main>
+    </div>
   </body>
 </html>

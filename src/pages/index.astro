@@ -1,76 +1,27 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
-import Rows from "../components/Rows.astro";
-import { person, about, labs, projects, education, schools, tools } from "../data/site";
+import { education, schools, tools } from "../data/site";
 ---
-<Layout title={`${person.name}, astrophysics`} description={`${person.role}. ${person.intro}`}>
-  <header slot="header" class="hero">
-    <Nav />
-    <div class="wrap intro">
-      <h1>{person.name}</h1>
-      <p class="role">{person.role}</p>
-      <p>{person.intro}</p>
-    </div>
-  </header>
+<Layout title="Prathamesh Changde" description="MSc Astrophysics student at LMU Munich, exploring N-body simulations and large-scale structure.">
+  <h1>About</h1>
+  <p>I'm doing my master's in astrophysics at LMU Munich. At the moment I'm exploring options in N-body simulations and large-scale structure, and figuring out how to use OpenGadget3 for it.</p>
+  <p>Since school days, I've been hooked on those dazzling simulations of the universe. From freezing the night sky onto a camera sensor to wrestling with calculus (and learning to love it), I've tried to understand that love using bit-driven systems like Linux (I use Arch, btw), where Python and C do most of the heavy lifting.</p>
 
-  <section id="about" class="wrap about">
-    {about.map((p) => <p>{p}</p>)}
-  </section>
+  <h2>Education</h2>
+  <ul class="list">
+    {education.map((e) => (
+      <li>
+        <div class="line"><h3>{e.title}</h3><span>{e.period}</span></div>
+        <p>{e.place}{e.detail && `, ${e.detail}`}</p>
+      </li>
+    ))}
+  </ul>
 
-  <section id="labs" class="wrap">
-    <h2>Lab work at LMU</h2>
-    <p class="lead">Course labs from my MSc, done in groups of two or three.</p>
-    <Rows items={labs} />
-  </section>
+  <h2>Tools</h2>
+  <p>{tools}</p>
 
-  <section id="projects" class="wrap">
-    <h2>Projects</h2>
-    <Rows items={projects} />
-  </section>
-
-  <section id="background" class="wrap">
-    <h2>Background</h2>
-    <div class="rows">
-      {education.map((e) => (
-        <article>
-          <div>
-            <h3>{e.title}</h3>
-            <p class="muted">{e.period}</p>
-          </div>
-          <p>{e.place}{e.detail && <span class="muted"><br />{e.detail}</span>}</p>
-        </article>
-      ))}
-      <article>
-        <h3>Tools</h3>
-        <p>{tools}</p>
-      </article>
-      <article>
-        <h3>Schools and workshops</h3>
-        <ul class="schools">
-          {schools.map((s) => <li>{s.name} <span class="muted">{s.by}, {s.date}</span></li>)}
-        </ul>
-      </article>
-    </div>
-  </section>
+  <h2>Schools and workshops</h2>
+  <ul class="list tight">
+    {schools.map((s) => <li class="line">{s.name} ({s.by})<span>{s.date}</span></li>)}
+  </ul>
 </Layout>
-
-<style>
-  .hero {
-    color-scheme: dark;
-    color: #f3f0ea;
-    min-height: min(38rem, 86vh);
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(to top, #0b0e14 5%, #0b0e14b8 48%, #0b0e1466), url("/cosmic-web.jpg") center / cover #0b0e14;
-  }
-  .hero :global(nav a) { color: inherit; }
-  .intro { margin-top: auto; padding-block: 5rem 3rem; }
-  .intro p { max-width: 38rem; font-size: 1.25rem; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); letter-spacing: -.02em; }
-  .intro .role { margin-block: .75rem 1rem; color: #f0bd80; }
-  .about p { max-width: 42rem; font-size: 1.25rem; }
-  .about p + p { margin-top: 1rem; }
-  .schools { list-style: none; display: grid; gap: .75rem; }
-  .schools span { display: block; font-size: 1rem; }
-</style>

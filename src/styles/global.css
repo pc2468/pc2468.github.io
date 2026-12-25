@@ -1,43 +1,43 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f7f7f5, #0f1218);
-  --text: light-dark(#1b2230, #e6e7ea);
-  --muted: light-dark(#596273, #a0a8b6);
-  --line: light-dark(#d9dbdf, #2a303b);
-  --link: light-dark(#8f4f0b, #e8ac66);
-  --serif: "Source Serif 4 Variable", Georgia, serif;
-  --sans: "Source Sans 3 Variable", system-ui, sans-serif;
-  --page: 68rem;
+  --bg: light-dark(#fff, #141414);
+  --text: light-dark(#1a1a1a, #e4e4e4);
+  --muted: light-dark(#666, #a0a0a0);
+  --line: light-dark(#e3e3e3, #303030);
+  --link: light-dark(#1a4fb4, #8fb5f5);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/1.6 var(--sans); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 "Geist Variable", system-ui, sans-serif; }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
-h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; text-wrap: balance; }
-h2 { font-size: 1.75rem; }
-h3 { font-size: 1.1875rem; font-weight: 650; line-height: 1.35; }
-a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.wrap { width: min(100% - 2.5rem, var(--page)); margin-inline: auto; }
-.muted { color: var(--muted); }
+a { color: var(--link); text-underline-offset: .15em; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .skip { position: absolute; left: -99rem; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--bg); padding: .5rem 1rem; }
-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: 1.25rem; }
-nav a { text-decoration: none; padding-block: .25rem; }
-nav a:hover { text-decoration: underline; }
-nav a:first-child { margin-right: auto; font-weight: 650; }
-footer { border-top: 1px solid var(--line); margin-top: 5rem; padding-block: 2rem 3rem; }
-footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (max-width: 44rem) { nav a:first-child { flex-basis: 100%; } }
-section { padding-top: 4.5rem; }
-.lead { max-width: 40rem; margin-top: .75rem; }
-.rows { margin-top: 1.5rem; }
-.rows article { display: grid; grid-template-columns: 5fr 7fr; gap: .5rem 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
-.rows article > :last-child { max-width: 38rem; }
-@media (max-width: 44rem) {
-  .rows article { grid-template-columns: 1fr; }
-  section { padding-top: 3.5rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
+
+.page { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 4rem; max-width: 66rem; margin-inline: auto; padding: 3rem 1.5rem 4rem; }
+.side { position: sticky; top: 3rem; align-self: start; font-size: .9375rem; }
+.side .name { font-weight: 600; color: var(--text); text-decoration: none; }
+.side p { margin: 0; color: var(--muted); }
+.side ul { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.side li a { display: inline-block; padding: .15rem 0; color: var(--text); text-decoration: none; }
+.side li a:hover, .side li a[aria-current] { text-decoration: underline; }
+.side .group { color: var(--muted); }
+
+h1 { font-size: 1.625rem; font-weight: 600; line-height: 1.25; margin: 0 0 1rem; }
+h2 { font-size: 1.1875rem; font-weight: 600; margin: 2.75rem 0 .75rem; }
+h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+main p { margin: 0 0 1rem; max-width: 40rem; }
+.muted { color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
+.list li + li { margin-top: 1.25rem; }
+.list p { margin: 0; }
+.line { display: flex; justify-content: space-between; gap: 1.5rem; }
+.line span { color: var(--muted); white-space: nowrap; }
+.tight li + li { margin-top: .35rem; }
+
+@media (max-width: 46rem) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.25rem 1.25rem 3rem; }
+  .side { position: static; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+  .side ul { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: .6rem; }
+  .side .group { display: none; }
 }
