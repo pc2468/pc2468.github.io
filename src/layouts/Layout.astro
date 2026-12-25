@@ -1,11 +1,11 @@
 ---
 import "../styles/global.css";
 import Background from "../components/Background.astro";
-import { person } from "../data/site";
+import { person, observatory } from "../data/site";
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const here = Astro.url.pathname;
-const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"], ["/tikz/", "TikZ"]];
+const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"], ["/tikz/", "TikZ"], ["/contact/", "Contact"]];
 ---
 <!doctype html>
 <html lang="en">
@@ -15,7 +15,7 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(here, Astro.site)} />
-    <link rel="icon" type="image/webp" href="/cat.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/cm-book.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -25,15 +25,21 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
   <body>
     <Background />
     <a class="skip" href="#main">Skip to content</a>
-    <nav aria-label="Main">
+    <header class="site">
+      <a class="name" href="/">{person.name}</a>
+      <nav aria-label="Main">
       {links.map(([href, text]) => <a href={href} aria-current={href === here ? "page" : undefined}>{text}</a>)}
-    </nav>
+      </nav>
+    </header>
     <main id="main"><slot /></main>
     <footer>
+      {here !== "/contact/" && (
       <p>
-        <a href={`mailto:${person.email}`}>{person.email}</a><br />
+        Write to me at <a href={`mailto:${person.email}`}>{person.email}</a>,
+        or find me at <a href={observatory.href}>{observatory.name}</a>.<br />
         <a href={person.github}>GitHub</a>, <a href={person.linkedin}>LinkedIn</a>, <a href={person.instagram}>Instagram</a>
       </p>
+      )}
       <p class="muted">The dots behind this page are a small universe growing structure (2D Zel'dovich approximation). <button id="web-toggle" hidden>Stop the background</button></p>
     </footer>
   </body>

@@ -11,6 +11,13 @@ export const person = {
   cv: "/Pc_Msc_Cv.pdf",
 };
 
+export const observatory = {
+  name: "Universitäts-Sternwarte München",
+  street: "Scheinerstraße 1",
+  city: "81679 München",
+  href: "https://www.physik.lmu.de/observatory/en/",
+};
+
 export const labs = [
   {
     title: "Halo mass function",
