@@ -3,22 +3,28 @@ import Layout from "../layouts/Layout.astro";
 import { person, observatory } from "../data/site";
 ---
 <Layout title="Contact, Prathamesh Changde" description="How to reach Prathamesh Changde.">
-  <h1>Contact</h1>
+  <div class="row"><h1>Contact</h1></div>
 
-  <h2>Write to me</h2>
-  <p><a href={`mailto:${person.email}`}>{person.email}</a></p>
+  <section class="row">
+    <h2>Write to me</h2>
+    <p><a href={`mailto:${person.email}`}>{person.email}</a></p>
+  </section>
 
-  <h2>Find me at</h2>
-  <p>
-    <a href={observatory.href}>{observatory.name}</a><br />
-    {observatory.street}<br />
-    {observatory.city}
-  </p>
+  <section class="row">
+    <h2>Find me at</h2>
+    <p>
+      <a href={observatory.href}>{observatory.name}</a><br />
+      {observatory.street}<br />
+      {observatory.city}
+    </p>
+  </section>
 
-  <h2>Elsewhere</h2>
-  <p>
-    <a href={person.github}>GitHub</a><br />
-    <a href={person.linkedin}>LinkedIn</a><br />
-    <a href={person.instagram}>Instagram</a>
-  </p>
+  <section class="row">
+    <h2>Elsewhere</h2>
+    <p>
+      <a href={person.github}>GitHub</a><br />
+      <a href={person.linkedin}>LinkedIn</a><br />
+      <a href={person.instagram}>Instagram</a>
+    </p>
+  </section>
 </Layout>

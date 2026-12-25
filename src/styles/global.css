@@ -4,51 +4,82 @@
 @font-face { font-family: "Site CM"; src: url("/fonts/cm-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
 @font-face { font-family: "Site CM"; src: url("/fonts/cm-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
+/* Colours measured from two photos: coral and gold from "Street at sunset",
+   blue from the sky in "Ginkgo trees". */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fff, #161616);
-  --text: light-dark(#111, #e8e8e8);
-  --muted: light-dark(#5c5c5c, #a6a6a6);
-  --dust: light-dark(#4a5a78, #b9c4da);
-  --line: light-dark(#bbb, #4a4a4a);
-  --red: light-dark(#c01818, #ff7a6e);   /* like hyperref's link colour */
-  --blue: light-dark(#1f4fa8, #86aef0);
+  color-scheme: dark;
+  --bg: #000;
+  --text: #ece7e2;
+  --muted: #a39d98;
+  --coral: #f7936e;   /* clouds: links */
+  --gold: #fca63d;    /* horizon: hover */
+  --sky: #5e96d0;     /* sky: dates, details */
+  --side: 29%;        /* left column; the rest lines up with it */
+  --gap: 6%;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1.1875rem/1.5 "Site CM", "Latin Modern Roman", Georgia, serif; font-feature-settings: "kern", "liga"; }
+html { font-size: clamp(100%, .72rem + .35vw, 140%); background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 1.1875rem/1.55 "Site CM", "Latin Modern Roman", Georgia, serif; font-feature-settings: "kern", "liga"; overflow-wrap: break-word; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--red); text-decoration: none; }
-a:hover { outline: 1px solid var(--red); outline-offset: 2px; }   /* hyperref's boxes */
-:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+a { color: var(--coral); text-decoration: none; transition: color .15s; }
+a:hover, a:active { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }   /* only for keyboard users */
 .skip { position: absolute; left: -99rem; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; }
-.muted { color: var(--muted); }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 1; }
 
-.site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; width: min(100% - 2.5rem, 66rem); margin-inline: auto; padding-top: 1.5rem; }
+/* One column width for everything: header, text, figures and footer share both edges. */
+.site, main, footer { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+.site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; padding-top: 1.5rem; }
 .site .name { font-size: 1.375rem; font-weight: 700; color: var(--text); }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; }
-nav a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: .3em; }
-main, footer { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
-.wide { width: min(100vw - 2.5rem, 66rem); margin-inline: calc(50% - min(50vw - 1.25rem, 33rem)); }
+nav a { color: var(--text); }
+nav a:hover, nav a[aria-current] { color: var(--coral); }
 
-h1 { font-size: clamp(2.1rem, 6vw, 2.9rem); font-weight: 400; line-height: 1.15; text-align: center; margin: 2.5rem 0 .75rem; }
-h2 { font-size: 1.5rem; line-height: 1.25; margin: 3.25rem 0 .9rem; }
+.row { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gap); margin-top: 4rem; }
+h1 { font-size: clamp(2rem, 3.6vw, 2.7rem); font-weight: 400; line-height: 1.15; margin: 0; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 0; }
+h2 span { color: var(--coral); margin-right: .5em; }
 h3 { font-size: 1.1875rem; margin: 0; }
-p { margin: 0 0 .9rem; hyphens: auto; }
-figure { margin: 2.5rem 0; }
-figcaption { font-size: 1.0625rem; line-height: 1.45; max-width: 42rem; margin: .8rem auto 0; }
+p { margin: 0 0 .9rem; }
+.row p:last-child { margin-bottom: 0; }
+figure { margin: 4rem 0 0; }
+figcaption { font-size: 1.0625rem; line-height: 1.5; margin: 1rem 0 0 calc(var(--side) + var(--gap)); }
+figcaption b { color: var(--sky); }
+/* TikZ is drawn in black on white. Swap light and dark, turn the hues back, and let
+   the (now black) paper vanish into the page. */
+.ink { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; transition: opacity .15s; }
+a:hover .ink { opacity: .75; }
 ul.list { list-style: none; margin: 0; padding: 0; }
-.list li + li { margin-top: 1.1rem; }
+.list li + li { margin-top: 1.2rem; }
 .list p { margin: 0; }
-.line { display: flex; justify-content: space-between; gap: 1.5rem; }
-.line > span { color: var(--muted); font-style: italic; white-space: nowrap; }
+.line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
+.tight .line, .tight > .line { flex-wrap: nowrap; }
+.line > span { color: var(--sky); font-style: italic; white-space: nowrap; }
 .tight li + li { margin-top: .3rem; }
-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 1rem 0 3rem; font-size: 1.0625rem; }
-footer p { hyphens: none; }
-footer button { padding: 0; }
-button { font: inherit; font-size: 1.0625rem; color: var(--red); background: none; border: 0; padding: .35rem 0; cursor: pointer; }
-button:hover { outline: 1px solid var(--red); outline-offset: 2px; }
-button[aria-pressed="true"] { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 40rem) { body { font-size: 1.125rem; } nav { gap: .25rem 1.1rem; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Glass: no border, the colour carries the state. */
+.glass, button {
+  font: inherit; font-size: 1.0625rem; line-height: 1.3; color: var(--text); cursor: pointer;
+  border: 0; border-radius: .7rem; padding: .55rem 1.05rem;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--coral) 34%, transparent), color-mix(in srgb, var(--sky) 34%, transparent));
+  backdrop-filter: blur(9px) saturate(1.5); -webkit-backdrop-filter: blur(9px) saturate(1.5);
+  transition: color .15s, background-color .15s;
+}
+.glass:hover, button:hover { color: var(--gold); background-color: color-mix(in srgb, var(--gold) 26%, transparent); }
+.glass:active, button:active, button[aria-pressed="true"] { color: var(--bg); background: var(--coral); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 5rem; padding-bottom: 2.5rem; font-size: 1.0625rem; color: var(--muted); }
+footer div { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+footer button { font-size: inherit; line-height: inherit; color: inherit; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+footer button:hover { background: none; }
+footer button:active { background: none; color: var(--coral); }
+
+@media (max-width: 47.9rem) {
+  body { font-size: 1.125rem; }
+  nav { gap: .25rem 1.1rem; }
+  .glass, button { padding: .5rem .8rem; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: .9rem; margin-top: 3rem; }
+  figure { margin-top: 3rem; }
+  figcaption { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

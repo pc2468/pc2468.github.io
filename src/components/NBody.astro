@@ -1,7 +1,7 @@
 ---
 // Interactive figure. The physics is in src/lib/nbody.ts and tested in tests/.
 ---
-<figure class="wide">
+<figure>
   <canvas id="nbody" role="img" aria-label="Animated N-body simulation: two disk galaxies pass each other and pull out tidal tails"></canvas>
   <div class="controls">
     <span role="group" aria-label="Starting conditions">
@@ -15,7 +15,7 @@
     </span>
   </div>
   <figcaption>
-    <b>Figure 1.</b> Gravity, running live in your browser. Click in the figure to drop in another mass.
+    <b>Figure 1.</b> Gravity, running live in your browser. <strong>Click or tap in the figure to add more masses</strong> (up to five) and see how the bodies interact with them.
     <span id="note"></span> <span class="energy">Energy error so far: <span id="err">0</span>.</span>
   </figcaption>
 </figure>
@@ -37,13 +37,9 @@
   let s: System, E0 = 0, t = 0, added = 0, tick = 0;
   let running = true, visible = true, scale = 1, w = 0, h = 0;
   let trail: number[][] = [];
-  let ink = "", red = "", blue = "";
+  const css = getComputedStyle(document.documentElement);
+  const [ink, coral, sky, gold] = ["--text", "--coral", "--sky", "--gold"].map((v) => css.getPropertyValue(v).trim());
 
-  function colours() {
-    const css = (v: string) => { canvas.style.color = `var(${v})`; return getComputedStyle(canvas).color; };
-    [ink, red, blue] = ["--text", "--red", "--blue"].map(css);
-    canvas.style.color = "";
-  }
   function dot(x: number, y: number, r: number, colour: string) {
     ctx.fillStyle = colour;
     ctx.beginPath(); ctx.arc(w / 2 + x * scale, h / 2 - y * scale, r, 0, 7); ctx.fill();
@@ -51,17 +47,17 @@
   function draw() {
     if (!s || !w) return;
     ctx.clearRect(0, 0, w, h);
-    const heavy = s.m.length, n = s.x.length / 2, three = [red, blue, ink];
+    const heavy = s.m.length, n = s.x.length / 2, three = [coral, sky, gold];
     trail.forEach((x, k) => {
       ctx.globalAlpha = 0.5 * k / trail.length;
       for (let i = 0; i < 3; i++) dot(x[2 * i], x[2 * i + 1], 1.5, three[i]);
     });
     ctx.globalAlpha = 0.8;
-    for (let i = heavy; i < n; i++) dot(s.x[2 * i], s.x[2 * i + 1], 1.1, i - heavy < (n - heavy) / 2 ? red : blue);
+    for (let i = heavy; i < n; i++) dot(s.x[2 * i], s.x[2 * i + 1], 1.1, i - heavy < (n - heavy) / 2 ? coral : sky);
     ctx.globalAlpha = 1;
     for (let i = 0; i < heavy; i++) {
       const own = i < heavy - added;
-      dot(s.x[2 * i], s.x[2 * i + 1], !own || name === "eight" ? 6 : name === "galaxies" ? 4 : 1.8, own && name === "eight" ? three[i] : ink);
+      dot(s.x[2 * i], s.x[2 * i + 1], !own || name === "eight" ? 6 : name === "galaxies" ? 4 : 1.8, !own ? gold : name === "eight" ? three[i] : ink);
     }
   }
   function showError() {
@@ -120,18 +116,20 @@
   }));
   pause.addEventListener("click", () => setRunning(!running));
   document.querySelector("#again")!.addEventListener("click", reset);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colours(); draw(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
-  colours(); reset(); resize();
+  reset(); resize();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) setRunning(false);
   requestAnimationFrame(frame);
 </script>
 
 <style>
-  canvas { display: block; width: 100%; height: clamp(17rem, 44vw, 30rem); background: var(--bg); border: 1px solid var(--text); cursor: crosshair; }
-  .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; margin-top: .5rem; }
-  .controls span { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+  canvas { display: block; width: 100%; height: clamp(17rem, 44vw, 30rem); background: var(--bg); cursor: crosshair;
+    /* soft edges instead of a frame */
+    mask: linear-gradient(to right, #0000, #000 8%, #000 92%, #0000), linear-gradient(#0000, #000 10%, #000 90%, #0000); mask-composite: intersect; }
+  .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 1rem; }
+  .controls span { display: flex; flex-wrap: wrap; gap: .6rem; }
+  strong { font-weight: 400; color: var(--gold); }
   .energy { white-space: nowrap; }
   figcaption :global(sup) { line-height: 0; font-size: .75em; }
 </style>

@@ -1,9 +1,10 @@
 ---
 import "../styles/global.css";
 import Background from "../components/Background.astro";
-import { person, observatory } from "../data/site";
+import { person } from "../data/site";
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+const updated = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Berlin" });
 const here = Astro.url.pathname;
 const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"], ["/tikz/", "TikZ"], ["/contact/", "Contact"]];
 ---
@@ -14,6 +15,7 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={new URL(here, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/cm-book.woff2" as="font" type="font/woff2" crossorigin />
@@ -33,14 +35,16 @@ const links = [["/", "Home"], [person.cv, "CV"], ["/photography/", "Photography"
     </header>
     <main id="main"><slot /></main>
     <footer>
-      {here !== "/contact/" && (
-      <p>
-        Write to me at <a href={`mailto:${person.email}`}>{person.email}</a>,
-        or find me at <a href={observatory.href}>{observatory.name}</a>.<br />
-        <a href={person.github}>GitHub</a>, <a href={person.linkedin}>LinkedIn</a>, <a href={person.instagram}>Instagram</a>
-      </p>
-      )}
-      <p class="muted">The dots behind this page are a small universe growing structure (2D Zel'dovich approximation). <button id="web-toggle" hidden>Stop the background</button></p>
+      <div>
+        <a href={person.github}>GitHub</a>
+        <a href={person.linkedin}>LinkedIn</a>
+        <a href={person.instagram}>Instagram</a>
+        <a href={`mailto:${person.email}`}>Email</a>
+      </div>
+      <div>
+        <button id="web-toggle" hidden>Pause background</button>
+        <span>Last updated {updated}</span>
+      </div>
     </footer>
   </body>
 </html>

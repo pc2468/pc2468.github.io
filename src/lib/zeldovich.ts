@@ -30,3 +30,16 @@ export function psi(w: Wave[], x: number, y: number): [number, number] {
   }
   return [px, py];
 }
+
+/** Linear density contrast at D = 1: delta = -div(psi). Positive means collapsing. */
+export function delta(w: Wave[], x: number, y: number): number {
+  const A = Math.sqrt(2 / w.length);
+  return w.reduce((sum, { kx, ky, phase }) => sum - A * Math.cos(kx * x + ky * y + phase), 0);
+}
+
+/** Point-mass gravitational lens: where a source at angle beta from the lens is seen.
+ *  Solves beta = theta - thetaE^2 / theta for the outer image. (The faint inner image
+ *  is left out.) A source right behind the lens becomes a ring of radius thetaE. */
+export function lens(beta: number, thetaE: number): number {
+  return (beta + Math.sqrt(beta * beta + 4 * thetaE * thetaE)) / 2;
+}

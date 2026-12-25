@@ -4,9 +4,11 @@ import photos from "../data/photos.json";
 const month = (d: string) => new Date(`${d}-15`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 ---
 <Layout title="Photography, Prathamesh Changde" description="Photographs by Prathamesh Changde.">
-  <h1>Photography</h1>
-  <p>Mostly taken on my phone. Click one to see it large.</p>
-  <div class="photos wide">
+  <div class="row">
+    <h1>Photography</h1>
+    <p>Mostly taken on my phone. Click one to see it large.</p>
+  </div>
+  <div class="photos">
     {photos.map((p) => (
       <figure id={p.id}>
         <a href={`/photos/${p.id}.webp`} data-caption={[p.title, month(p.date), p.camera].filter(Boolean).join(", ")}>
@@ -61,16 +63,15 @@ const month = (d: string) => new Date(`${d}-15`).toLocaleDateString("en-GB", { m
 </script>
 
 <style>
-  .photos { columns: 3; column-gap: 1.25rem; margin-top: 1.5rem; }
-  figure { margin: 0 0 1.5rem; break-inside: avoid; }
-  .photos img { width: 100%; }
-  figcaption { margin: .35rem 0 0; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; margin-top: 4rem; }
+  figure { margin: 0; }
+  .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  figcaption { margin: .5rem 0 0; }
   dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1rem; border: 0; background: #000; color: #eee; }
   dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75rem; }
   dialog img { width: 100%; height: 100%; object-fit: contain; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
   .bar p { flex: 1 1 16rem; margin: 0; }
-  button { color: inherit; }
-  @media (max-width: 50rem) { .photos { columns: 2; } }
-  @media (max-width: 26rem) { .photos { columns: 1; } }
+  @media (max-width: 47.9rem) { .photos { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; } }
+  @media (max-width: 22rem) { .photos { grid-template-columns: 1fr; } }
 </style>
