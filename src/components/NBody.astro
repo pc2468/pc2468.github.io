@@ -2,7 +2,10 @@
 // Interactive figure. The physics is in src/lib/nbody.ts and tested in tests/.
 ---
 <figure>
-  <canvas id="nbody" role="img" aria-label="Animated N-body simulation: two disk galaxies pass each other and pull out tidal tails"></canvas>
+  <div class="stage">
+    <canvas id="nbody" role="img" aria-label="Animated N-body simulation: two disk galaxies pass each other and pull out tidal tails"></canvas>
+    <p class="hint"><span id="hint"></span></p>
+  </div>
   <div class="controls">
     <span role="group" aria-label="Starting conditions">
       <button data-start="galaxies" aria-pressed="true">Two galaxies</button>
@@ -26,12 +29,14 @@
   const canvas = document.querySelector<HTMLCanvasElement>("#nbody")!;
   const ctx = canvas.getContext("2d")!;
   const err = document.querySelector("#err")!, note = document.querySelector("#note")!;
+  const hint = document.querySelector("#hint")!;
   const pause = document.querySelector<HTMLButtonElement>("#pause")!;
   const starts = {
     galaxies: { build: () => galaxies(), end: 10, half: 2.4, note: "The stars feel both galaxies but not each other, as in Toomre & Toomre (1972)." },
     eight: { build: figureEight, end: Infinity, half: 1.05, note: "Three equal masses on the orbit of Chenciner & Montgomery (2000)." },
     collapse: { build: () => collapse(), end: 40, half: 2.4, note: "260 equal masses, almost at rest, all pulling on each other." },
   };
+  const MOST = 5;                    // masses a visitor can add
   const DT = 0.004;                  // time step; "half" above is half the visible height
   let name: keyof typeof starts = "galaxies";
   let s: System, E0 = 0, t = 0, added = 0, tick = 0;
@@ -58,7 +63,15 @@
     for (let i = 0; i < heavy; i++) {
       const own = i < heavy - added;
       dot(s.x[2 * i], s.x[2 * i + 1], !own || name === "eight" ? 6 : name === "galaxies" ? 4 : 1.8, own && name === "eight" ? three[i] : ink);
+      if (!own) {                    // ring the masses the visitor added
+        ctx.strokeStyle = accent; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(w / 2 + s.x[2 * i] * scale, h / 2 - s.x[2 * i + 1] * scale, 12, 0, 7); ctx.stroke();
+      }
     }
+  }
+  function showHint() {
+    hint.textContent = added === 0 ? "+ Click or tap here to add a mass"
+      : added < MOST ? `+ ${added} of ${MOST} added, add another` : `${MOST} of ${MOST} added, press Restart to clear`;
   }
   function showError() {
     const e = Math.abs(energy(s) / E0 - 1);
@@ -73,15 +86,15 @@
     fit();
     s = starts[name].build(); added = 0; t = 0; E0 = energy(s); trail = [];
     note.textContent = starts[name].note;
-    showError(); draw();
+    showError(); showHint(); draw();
   }
   function add(px: number, py: number) {
-    if (added >= 5) return;
+    if (added >= MOST) return;
     const k = 2 * s.m.length, x = [...s.x], v = [...s.v];
     x.splice(k, 0, (px - w / 2) / scale, (h / 2 - py) / scale);
     v.splice(k, 0, 0, 0);
     s = make([...s.m, 1], x, v, Math.max(s.eps, 0.05));
-    added++; E0 = energy(s); draw();
+    added++; E0 = energy(s); showHint(); draw();
   }
   function resize() {
     const d = Math.min(devicePixelRatio || 1, 2);
@@ -127,6 +140,8 @@
   canvas { display: block; width: 100%; height: clamp(17rem, 44vw, 30rem); background: var(--bg); cursor: crosshair;
     /* soft edges instead of a frame */
     mask: linear-gradient(to right, #0000, #000 8%, #000 92%, #0000), linear-gradient(#0000, #000 10%, #000 90%, #0000); mask-composite: intersect; }
+  .stage { position: relative; }
+  .hint { position: absolute; inset: 1rem 0 auto; margin: 0; text-align: center; pointer-events: none; color: var(--accent); font-size: 1.25rem; }
   .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 1rem; }
   .controls span { display: flex; flex-wrap: wrap; gap: .6rem; }
   .energy { white-space: nowrap; }

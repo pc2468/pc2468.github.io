@@ -22,6 +22,7 @@ Every push to `main` is built and published by [`deploy.yml`](.github/workflows/
 | What | Where |
 | --- | --- |
 | Intro text | `src/pages/index.astro` |
+| CV page | `src/pages/cv.astro`; the PDF is `public/Pc_Msc_Cv.pdf` |
 | Projects, labs, education, links | `src/data/site.ts` |
 | Photos | Run the script in [Photography](https://github.com/pc2468/Photography); it writes `public/photos/` and `src/data/photos.json` |
 | TikZ figures | Build them in [LaTeX/tikz](https://github.com/pc2468/LaTeX/tree/main/tikz), copy the SVG to `public/figures/`, add a line in `site.ts` |

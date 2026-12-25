@@ -1,0 +1,83 @@
+---
+// The same content as the PDF (public/Pc_Msc_Cv.pdf). When one changes, change the other.
+import Layout from "../layouts/Layout.astro";
+import { person, labs, education } from "../data/site";
+const projects = [
+  { title: "Geant4 installer", text: "Python and Bash tool that installs the dependencies, then downloads, configures and builds Geant4 on Linux." },
+  { title: "Classifying stars from their spectra", text: "Classified SDSS stars in the Morgan–Keenan system from absorption spectra, estimated surface temperatures using Wien's law, and plotted an HR diagram." },
+  { title: "Bipolar radio antenna for solar observations", text: "Designed and built a bipolar radio antenna; acquired and analysed solar radio signals to separate them from environmental noise." },
+];
+const experience = [
+  { title: "Independent study", note: "July 2023 – March 2026", text: "General Relativity, Quantum Field Theory, statistical methods and Geant4." },
+  { title: "Data Science Intern", note: "May – June 2022", text: "Alpha Analytics Services Private Limited, Pune. Cleaned and explored structured datasets, and studied trends and uncertainties with basic statistical methods." },
+];
+const schools = [
+  ["3rd DAE-BRNS School on Very High Energy Astrophysics, Mount Abu", "Oct 2025"],
+  ["Gravitational Wave Open Data Workshop, LIGO–Virgo–KAGRA", "May 2025"],
+  ["Summer Conference on High Energy Physics & Astrophysics, University of Tennessee", "May 2025"],
+  ["Early Universe from Home, online school", "Feb 2025"],
+];
+---
+<Layout title="CV, Prathamesh Changde" description="Curriculum vitae of Prathamesh Changde, MSc Astrophysics student at LMU Munich.">
+  <div class="row">
+    <h1>CV</h1>
+    <p><a class="glass" href={person.cv} download="Prathamesh_Changde_CV.pdf">Download as PDF</a></p>
+  </div>
+
+  <section class="row">
+    <h2>Education</h2>
+    <ul class="list">
+      {education.map((e) => <li><div class="line"><h3>{e.title}</h3><span>{e.period}</span></div><p>{e.place}{e.detail && `, ${e.detail}`}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>Current focus</h2>
+    <div>
+      <h3>N-body simulations and large-scale structure</h3>
+      <p>Personal study: learning to use OpenGadget3 to run and understand N-body simulations of cosmic structure formation.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Lab courses</h2>
+    <div>
+      <p>At LMU, group work.</p>
+      <ul class="list">
+        {labs.map((l) => <li><div class="line"><h3>{l.title}</h3><span>{l.note}</span></div><p>{l.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Projects</h2>
+    <ul class="list">
+      {projects.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+      <li>
+        <h3>Shadows of Kerr black holes with and without scalar hair</h3>
+        <p>Bachelor's thesis on backward ray-tracing and black hole shadows, based on Cunha et al. (2016), <a href="https://arxiv.org/abs/1605.08293">arXiv:1605.08293</a>.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>Experience</h2>
+    <ul class="list">
+      {experience.map((e) => <li><div class="line"><h3>{e.title}</h3><span>{e.note}</span></div><p>{e.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="row">
+    <h2>Schools and workshops</h2>
+    <ul class="list tight">{schools.map(([name, date]) => <li class="line">{name}<span>{date}</span></li>)}</ul>
+  </section>
+
+  <section class="row">
+    <h2>Skills</h2>
+    <ul class="list">
+      <li><h3>Programming</h3><p>Python (NumPy, SciPy, Matplotlib), C, C++; learning Julia</p></li>
+      <li><h3>Astrophysics software</h3><p>CAMB, CIGALE, Geant4; learning OpenGadget3</p></li>
+      <li><h3>Other</h3><p>Mathematica, Linux, Git, LaTeX (TikZ, CircuitTikZ)</p></li>
+    </ul>
+  </section>
+</Layout>
