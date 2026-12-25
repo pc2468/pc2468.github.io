@@ -7,6 +7,7 @@ const month = (d: string) => new Date(`${d}-15`).toLocaleDateString("en-GB", { m
 <Layout title="Photography, Prathamesh Changde" description="Photographs of mountains, weather and light by Prathamesh Changde." image={`/photos/${photos[2].id}.webp`}>
   <Nav slot="header" />
   <div class="wrap">
+    <p class="back"><a href="/hobbies/">Hobbies</a></p>
     <h1>Photography</h1>
     <p class="lead">Mountains, weather and light, plus one eclipse. Select a photo to see it large.</p>
     <div class="grid">
@@ -65,7 +66,8 @@ const month = (d: string) => new Date(`${d}-15`).toLocaleDateString("en-GB", { m
 </script>
 
 <style>
-  h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin-top: 2.5rem; }
+  .back { margin-top: 2.5rem; }
+  h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); }
   .lead { margin-top: .75rem; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; margin-top: 2.5rem; }
   .grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }

@@ -32,3 +32,12 @@ footer { border-top: 1px solid var(--line); margin-top: 5rem; padding-block: 2re
 footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 44rem) { nav a:first-child { flex-basis: 100%; } }
+section { padding-top: 4.5rem; }
+.lead { max-width: 40rem; margin-top: .75rem; }
+.rows { margin-top: 1.5rem; }
+.rows article { display: grid; grid-template-columns: 5fr 7fr; gap: .5rem 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.rows article > :last-child { max-width: 38rem; }
+@media (max-width: 44rem) {
+  .rows article { grid-template-columns: 1fr; }
+  section { padding-top: 3.5rem; }
+}

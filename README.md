@@ -1,6 +1,6 @@
 # pc2468.github.io
 
-Source of my homepage, **[pc2468.github.io](https://pc2468.github.io)**: projects, TikZ figures and photography.
+Source of my homepage, **[pc2468.github.io](https://pc2468.github.io)**: what I study, lab work and projects, plus a page for hobbies.
 
 It is a static [Astro](https://astro.build) site with plain CSS. The only JavaScript is the photo viewer, and nothing is loaded from other servers.
 
