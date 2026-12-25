@@ -3,8 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import NBody from "../components/NBody.astro";
 import photos from "../data/photos.json";
 import { person, labs, projects, education, schools, tools } from "../data/site";
-const lead = photos.find((p) => p.id === "street-at-sunset")!;
-const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].map((id) => photos.find((p) => p.id === id)!);
+const lead = photos.find((p) => p.id === "partial-solar-eclipse")!;
+const pick = ["boathouses", "lake-and-peaks", "street-at-sunset", "gorge"].map((id) => photos.find((p) => p.id === id)!);
 ---
 <Layout title="Prathamesh Changde" description="MSc Astrophysics student at LMU Munich, exploring N-body simulations and large-scale structure.">
   <div class="top row">
@@ -13,20 +13,14 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
     <div>
       <h1>{person.name}</h1>
       <p>I'm doing my master's in astrophysics at LMU Munich. At the moment I'm exploring options in N-body simulations and large-scale structure, and figuring out how to use OpenGadget3 for it.</p>
+      <p>Since school days, I've been hooked on those dazzling simulations of the universe. From freezing the night sky onto a camera sensor to wrestling with calculus (and learning to love it), I've tried to understand that love using bit-driven systems like Linux (I use Arch, btw), where Python and C do most of the heavy lifting.</p>
     </div>
   </div>
 
   <NBody />
 
-  <section class="row">
-    <h2><span>1</span>Introduction</h2>
-    <div>
-      <p>Since school days, I've been hooked on those dazzling simulations of the universe. From freezing the night sky onto a camera sensor to wrestling with calculus (and learning to love it), I've tried to understand that love using bit-driven systems like Linux (I use Arch, btw), where Python and C do most of the heavy lifting.</p>
-    </div>
-  </section>
-
   <section class="row" id="labs">
-    <h2><span>2</span>Course labs</h2>
+    <h2><span>1</span>Course labs</h2>
     <div>
       <p>At LMU, in groups of two or three.</p>
       <ul class="list">
@@ -36,7 +30,7 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   </section>
 
   <section class="row" id="projects">
-    <h2><span>3</span>Projects</h2>
+    <h2><span>2</span>Projects</h2>
     <div>
       <ul class="list">
         {projects.map((p) => <li><div class="line"><h3><a href={p.href}>{p.title}</a></h3><span>{p.note}</span></div><p>{p.text}</p></li>)}
@@ -45,7 +39,7 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   </section>
 
   <section class="row">
-    <h2><span>4</span>Background</h2>
+    <h2><span>3</span>Background</h2>
     <div>
       <ul class="list">
         {education.map((e) => <li><div class="line"><h3>{e.title}</h3><span>{e.period}</span></div><p>{e.place}{e.detail && `, ${e.detail}`}</p></li>)}
@@ -59,7 +53,7 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   </section>
 
   <section class="row">
-    <h2><span>5</span>Photography</h2>
+    <h2><span>4</span>Photography</h2>
     <p>I take photos, mostly of mountains and weather.</p>
   </section>
 
@@ -67,11 +61,11 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
     <div class="photos">
       {pick.map((p) => <a href="/photography/"><img src={`/photos/${p.id}-small.webp`} alt={p.alt} width={p.width} height={p.height} loading="lazy" /></a>)}
     </div>
-    <figcaption><b>Figure 2.</b> Boathouses, a mountain lake, the August 2026 eclipse and a gorge. <a href="/photography/">More photos</a>.</figcaption>
+    <figcaption><b>Figure 2.</b> Boathouses, a mountain lake, a street at sunset and a gorge. <a href="/photography/">More photos</a>.</figcaption>
   </figure>
 
   <section class="row">
-    <h2><span>6</span>TikZ</h2>
+    <h2><span>5</span>TikZ</h2>
     <p>I also draw physics figures in TikZ, by hand.</p>
   </section>
 
@@ -85,9 +79,9 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
 
 <style>
   .top { align-items: center; margin-top: 3.5rem; }
-  .top img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .top img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 1.1rem; }
-  .top p { font-size: 1.3125rem; }
+  .top p { font-size: 1.25rem; }
   section + figure { margin-top: 1.75rem; }
   .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
@@ -95,7 +89,7 @@ const pick = ["boathouses", "lake-and-peaks", "partial-solar-eclipse", "gorge"].
   .tikz img { width: 100%; height: 14rem; object-fit: contain; }
   @media (max-width: 47.9rem) {
     .top { row-gap: 1.75rem; margin-top: 2rem; }
-    .top img { aspect-ratio: 1; }
+    .top img { width: min(16rem, 100%); }
     .top p { font-size: 1.1875rem; }
     .photos { grid-template-columns: 1fr 1fr; }
   }
